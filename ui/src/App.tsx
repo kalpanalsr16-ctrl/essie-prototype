@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createSession, loadData, type Message, type Session, type Track } from '../../engine';
 import { Phone } from './Phone';
-import { Panels } from './Panels';
+import { Panels, type Focus } from './Panels';
 
 const DATA = loadData();
 
@@ -11,7 +11,8 @@ export function App() {
   const [track, setTrack] = useState<Track>('production');
   const [, setTick] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [selected, setSelected] = useState<Message | null>(null);
+  const [focus, setFocus] = useState<Focus>(null);
+  const [tab, setTab] = useState<'how' | string>('how');
   const [jump, setJump] = useState(DATA.personas.existing_all_sources.default_now);
   const sessionRef = useRef<Session | null>(null);
 
@@ -20,7 +21,7 @@ export function App() {
 
   const start = (pid: string, tr: Track, now?: string) => {
     sessionRef.current = createSession({ personaId: pid, track: tr, now, data: loadData() });
-    setSelected(null);
+    setFocus(null);
     setJump(sessionRef.current.now);
     refresh();
   };
@@ -30,30 +31,31 @@ export function App() {
 
   useEffect(() => {
     if (!playing) return;
-    const id = setInterval(() => { s.advance(); setJump(s.now); refresh(); }, 700);
+    const id = setInterval(() => { s.advance(); setJump(s.now); setFocus(null); refresh(); }, 800);
     return () => clearInterval(id);
   }, [playing, s]);
 
   const result = s.evaluate();
   const feed = s.feed();
   const insights = useMemo(() => s.insights(), [s, result]);
+  const explain = (m: Message) => { setFocus({ kind: 'message', message: m }); setTab('how'); };
 
   return (
     <div className="app">
       <header className="header">
-        <div className="brand">
-          <span className="sim-badge">Simulated</span>
-          <h1>Ask Essie</h1>
-          <span className="muted">Rule engine explorer. No real users, data or APIs.</span>
+        <div>
+          <div className="eyebrow">Essara Health / Ask Essie · <span className="sim-badge small">Simulated</span></div>
+          <h1>How Essie decides, step by step.</h1>
+          <div className="muted">Pick a person and a moment. See what Essie would show, and the reason behind every step. No real people, data or services.</div>
         </div>
         <div className="controls">
-          <label>Persona
-            <select value={personaId} onChange={(e) => { setPersonaId(e.target.value); setScenarioId(''); setPlaying(false); start(e.target.value, track); }}>
-              {DATA.personaIndex.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+          <label>Person
+            <select className="field" value={personaId} onChange={(e) => { setPersonaId(e.target.value); setScenarioId(''); setPlaying(false); start(e.target.value, track); }}>
+              {DATA.personaIndex.map((p) => <option key={p.id} value={p.id}>{DATA.personas[p.id].profile.display_name} · {p.label}</option>)}
             </select>
           </label>
-          <label>Scenario
-            <select value={scenarioId} onChange={(e) => {
+          <label>Moment
+            <select className="field" value={scenarioId} onChange={(e) => {
               const sc = persona.scenarios.find((x) => x.id === e.target.value);
               setScenarioId(e.target.value); setPlaying(false); start(personaId, track, sc?.now);
             }}>
@@ -70,11 +72,11 @@ export function App() {
           </div>
           <div className="clock">
             <span className="time">{fmtClock(s.now)}</span>
-            <button onClick={() => { s.advance(); setJump(s.now); refresh(); }}>+15 min</button>
-            <button onClick={() => setPlaying((p) => !p)}>{playing ? 'Pause' : 'Play'}</button>
-            <input type="datetime-local" value={jump} onChange={(e) => setJump(e.target.value)} />
-            <button onClick={() => { if (jump) { s.setNow(jump.slice(0, 16)); refresh(); } }}>Jump</button>
-            <button title="Event trigger: run a sweep now" onClick={() => { s.event('ring_sync'); refresh(); }}>Ring sync event</button>
+            <button className="btn small" onClick={() => { s.advance(); setJump(s.now); setFocus(null); refresh(); }}>+15 min</button>
+            <button className="btn small primary" onClick={() => setPlaying((p) => !p)}>{playing ? 'Pause' : 'Play'}</button>
+            <input className="field" type="datetime-local" value={jump} onChange={(e) => setJump(e.target.value)} />
+            <button className="btn small" onClick={() => { if (jump) { s.setNow(jump.slice(0, 16)); setFocus(null); refresh(); } }}>Jump</button>
+            <button className="btn small ghost" title="Event trigger: run immediately" onClick={() => { s.event('ring_sync'); refresh(); }}>Ring sync</button>
           </div>
         </div>
       </header>
@@ -82,19 +84,12 @@ export function App() {
       {track === 'demo' && <div className="demo-banner">Demo track: concepts for investors and partners. Simulated. Never reaches users.</div>}
 
       <main className="main">
-        <Phone
-          session={s}
-          result={result}
-          feed={feed}
-          insights={insights}
-          selectedId={selected?.id ?? null}
-          onSelect={setSelected}
-          onChange={refresh}
-        />
-        <Panels session={s} result={result} feed={feed} selected={selected} onSelect={setSelected} onChange={refresh} />
+        <Phone session={s} result={result} feed={feed} insights={insights}
+          selectedId={focus?.kind === 'message' ? focus.message.id : null} onExplain={explain} onChange={refresh} />
+        <Panels session={s} result={result} feed={feed} focus={focus} setFocus={setFocus} tab={tab} setTab={setTab} onChange={refresh} />
       </main>
-      <footer className="footer muted">
-        Simulated. {DATA.policy.version} policy values are proposed starting points. Regulatory content is a working draft, not legal advice.
+      <footer className="footer">
+        Simulated. Policy {DATA.policy.version}: thresholds and caps are proposed starting values. Regulatory content is a working draft, not legal advice.
       </footer>
     </div>
   );
@@ -102,5 +97,5 @@ export function App() {
 
 export function fmtClock(iso: string) {
   const d = new Date(iso + ':00Z');
-  return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  return d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
 }

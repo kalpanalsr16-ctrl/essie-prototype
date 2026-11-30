@@ -52,7 +52,7 @@ def clip(x, lo, hi):
 # Persona parameters
 # --------------------------------------------------------------------------
 P_GEORGE = dict(
-    key="george", name="George", age=68, weight_kg=78, height_cm=176, sex="male",
+    key="george", name="KP", age=68, weight_kg=78, height_cm=176, sex="male",
     steps_mean=5200, rest_hr=70, hrv=39, vo2=31, meditation_prob=.7, walk_prob=.55,
     contact="gentle_rhythm", motor=True, record=True, pt=True,
     glnt_status="matched",

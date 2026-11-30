@@ -31,7 +31,7 @@ Everything below is **simulated**. No real users, data, APIs, keys or network ca
 
 ```
 npm install
-npm test            # 112 Vitest tests, T-01 to T-15 plus loader checks
+npm test            # 116 Vitest tests: T-01 to T-15, loader checks and decision steps
 npm run check:data  # python3 data/check_personas.py
 npm run dev         # UI at http://localhost:5173
 npm run build       # type-check and build to dist/
@@ -48,22 +48,25 @@ engine/   pure TypeScript, no UI imports
   phraser.ts     Phraser interface + TemplatePhraser (no language model)
   guardrails.ts  guardrail checker and safety reply
   session.ts     createSession, sweeps, caps, cool-downs, quiet hours, tracks, approvals, audit
-ui/       Vite + React explorer (phone view, Insights, panels)
+  steps.ts       the 8 decision steps recorded for every rule: what was checked, and why the step exists
+ui/       Vite + React explorer, styled after the Figma concept study (Dhyana x Essara, node 28045:2623)
 tests/    m1 to m7 test files, mapped to T-01 to T-15
 ```
 
 ## How to demo it (about 10 minutes)
 
-1. `npm run dev`, open the page. Persona: **Existing user: ring, motor scores and health record** (George). Track: **Production**.
-2. Scenario **Early morning: ring has not synced** (07:30). Home shows the ring prompt (I-01) and the 07:30 reminder (I-05). Open **Held back and blocked**: I-02 and I-06 are held back as `stale_data`, because last night's sleep has not synced. That is the "late sync never reads as no data" rule.
-3. Scenario **Late morning: ring synced, short night** (10:15). I-02 (sleep) and I-06 (resting heart rate) appear. Press **Why?** on one: rule id, version, tag, approval, conditions with actual values, inputs with their as-of times, template, sources. "Show audit record" gives the full JSON.
-4. Press **+15 min** or **Play**. Watch the cool-downs and the daily cap in **Held back and blocked** and **Sweep trace**.
-5. **Insights** tab: steps by hour against the typical amount, sleep, resting heart rate with the typical range, and the Kinesia U hourly bars (dropdown per symptom, tap a bar for the number, one caption line). Motor charts appear only for George and Linda.
-6. Switch persona to **Tom** (quiet company), scenario **Afternoon**: no nudges, all held back by `cap`; reminders and ring prompts still arrive.
-7. Switch to the **Demo** track (purple banner). I-08, the dose-timing pattern sentence, appears for George only. Switch back to Production: it is gone (`track`).
-8. **Rule registry**: un-approve I-03 and see it held back as `not_approved`.
-9. **Guardrail tester**: the 23 preloaded cases, all matching. Type your own draft. **Safety reply tester**: the six alarming inputs.
-10. New users: **day 0** (only setup prompts; S-01 at 20:30, 12 hours after signup), **day 3** (graduation `none`), **day 14** (graduation `provisional`, 13 worn days, 11 nights).
+The main panel, **How Essie decided**, follows every rule through the same 8 steps: allowed to run, check the data is fresh, compare with own baseline, apply the insight rule, rank/cap/quiet hours, phrase from a template, guardrail and regulatory check, send and log. Each step says what happened (with the actual values) and why the step exists. A rule that is held back shows the step where it stopped.
+
+1. `npm run dev`, open the page. Person: **KP** (ring, motor scores and health record). Track: **Production**.
+2. Moment **Early morning: ring has not synced** (07:30). The phone shows the ring prompt (I-01) and the 07:30 reminder (I-05). In **How Essie decided**, I-02 (sleep) and I-06 (heart rate) are held back and stop at **Check the data is fresh**: last night's sleep has not synced, so Essie waits instead of guessing.
+3. Moment **Late morning: ring synced, short night** (10:15). I-02 and I-06 now pass every step. Press **How Essie decided →** on a card on the phone to see its steps; **Audit record** shows the stored record and JSON.
+4. Press **+15 min** or **Play**. Rules start stopping at **Rank, cap, quiet hours** (cool-downs, the daily cap).
+5. Phone **Insights**: steps by hour against the typical amount, sleep, resting heart rate with the typical range, and the Kinesia U hourly bars (dropdown per symptom, tap a bar for the number, one caption line). Motor charts appear only for KP and Linda.
+6. Person **Tom** (quiet company), moment **Afternoon**: nudges stop at **Rank, cap, quiet hours** (contact level cap 0); reminders and ring prompts still arrive.
+7. Switch to the **Demo** track. I-08, the dose-timing pattern sentence, appears for KP only. Back in Production it stops at **Allowed to run**.
+8. **Rule registry**: un-approve I-03; it now stops at **Allowed to run** (`not_approved`).
+9. **Guardrail tester**: the 23 preloaded cases, all matching. **Safety reply tester**: the six alarming inputs.
+10. New users: **day 0** (only setup prompts; S-01 at 20:30), **day 3** (baseline `none`), **day 14** (baseline `provisional`, 13 worn days, 11 nights).
 
 ## Decisions taken while building (simplest option, per CLAUDE.md)
 
@@ -79,9 +82,11 @@ tests/    m1 to m7 test files, mapped to T-01 to T-15
 | Per-metric graduation | Steps and resting heart rate use worn days; sleep uses both worn days and nights. |
 | Cool-downs | `same_rule_hours` applies to rules allowed at most once a day. Reminders the user set (family B) are de-duplicated per reminder time per day instead. `repeat_same_message_days` applies to all other families. |
 | Families without limits | `chart` (I-07) is a chart, not a message. `demo` (I-08) does not count toward the cap. |
-| "medication" source (I-08) | Read as a dose schedule confirmed from the health record. Typed-in medication still enables reminders. This is why I-08 shows for George and not for Linda (T-08). |
+| "medication" source (I-08) | Read as a dose schedule confirmed from the health record. Typed-in medication still enables reminders. This is why I-08 shows for KP and not for Linda (T-08). |
 | Approvals scope | An approval scoped "demo track only" does not approve the rule in production. |
 | Demo-only wording | In the demo track only, a `demo_only` rule's match in `motor_interpretation` is recorded as `waived_demo_only` instead of blocking, so I-08 can be shown. All other categories still block, and production always blocks. |
+| Step order on screen | Steps follow docs/01 (fresh, baseline, rule, rank, phrase, check, send), with "allowed to run" (track and approval) first because it is checked before any data is read. When the rule's conditions are not met and the baseline is also not ready, the baseline step shows as "noted" and the rule step as the stop. |
+| Persona name | The `existing_all_sources` persona is called KP (renamed from George on request). |
 | Ignored messages | "Offer a quieter level" shows after 3 cap-counted messages in a row with no response. |
 
 ## TODO: needs input

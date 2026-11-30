@@ -8,6 +8,7 @@ import { evaluate } from './dsl';
 import { TemplatePhraser, type Phraser } from './phraser';
 import { checkText, safetyReply, type SafetyKind } from './guardrails';
 import { ruleMetrics } from './validate';
+import { StepLog, describeConditions, fmt } from './steps';
 import { loadData } from './data';
 import { addMinutes, at, dateOf, fromMin, hhmm, inWindow, toMin } from './time';
 
@@ -172,65 +173,128 @@ export class Session {
     const famRank = (f: string) => { const i = policy.priority_order.indexOf(f); return i < 0 ? policy.priority_order.length : i; };
     const ordered = [...rules].sort((a, b) => famRank(a.family) - famRank(b.family));
 
-    const suppress = (rule: Rule, reason: SuppressReason, detail: string, trace: RuleTrace['conditions'] = []) => {
-      suppressed.push({ at: now, ruleId: rule.id, ruleVersion: rule.version, tag: rule.tag, reason, detail });
-      ruleTrace.push({ ruleId: rule.id, status: 'suppressed', detail: `${reason}: ${detail}`, conditions: trace });
-    };
+    const g = ctx.graduation;
+    const ringLine = () => ctx.device.lastSync
+      ? `Ring last synced ${ctx.device.lastSync.slice(11)}${ctx.device.lastSync.slice(0, 10) !== ctx.today ? ` on ${ctx.device.lastSync.slice(0, 10)}` : ''}${ctx.device.connected === false ? ', not connected now' : ''}.`
+      : 'No ring data yet.';
 
     for (const rule of ordered) {
+      const steps = new StepLog();
+      const trace = (status: RuleTrace['status'], detail: string, conditions: RuleTrace['conditions'] = []) =>
+        ruleTrace.push({ ruleId: rule.id, status, detail, conditions, steps: steps.list() });
+      const suppress = (reason: SuppressReason, detail: string, conditions: RuleTrace['conditions'] = []) => {
+        suppressed.push({ at: now, ruleId: rule.id, ruleVersion: rule.version, tag: rule.tag, reason, detail });
+        trace('suppressed', `${reason}: ${detail}`, conditions);
+      };
+
+      // Step: allowed to run (track and approval)
       if (!policy.tracks[this.track].allowed_tags.includes(rule.tag)) {
-        suppress(rule, 'track', `tag ${rule.tag} is not allowed in the ${this.track} track`);
+        steps.add('allowed', 'stop', `Tag ${rule.tag} is not allowed in the ${this.track} track. It never runs here.`);
+        suppress('track', `tag ${rule.tag} is not allowed in the ${this.track} track`);
         continue;
       }
       const approval = this.approvalFor(rule);
       if (!approval.approved) {
-        suppress(rule, 'not_approved', `no approval for ${rule.id} v${rule.version}${approval.scope ? ` in ${this.track}` : ''}`);
+        steps.add('allowed', 'stop', `${rule.id} v${rule.version} has no approval${approval.scope ? ` for the ${this.track} track` : ''}.`);
+        suppress('not_approved', `no approval for ${rule.id} v${rule.version}${approval.scope ? ` in ${this.track}` : ''}`);
         continue;
       }
+      steps.add('allowed', 'pass', `Tag ${rule.tag} is allowed in ${this.track}. v${rule.version} approved by ${approval.approver} on ${approval.approvedOn}.`);
+
+      // Step: fresh data (and the sources this rule needs)
       const missing = this.unmetRequirements(rule, ctx);
       if (missing.length) {
-        ruleTrace.push({ ruleId: rule.id, status: 'not_applicable', detail: `needs ${missing.join(', ')}`, conditions: [] });
+        steps.add('fresh', 'stop', `This person does not have what the rule needs: ${missing.map((m) => m.replace(/^\w+:/, '').replace(/_/g, ' ')).join(', ')}.`);
+        trace('not_applicable', `needs ${missing.join(', ')}`);
         continue;
       }
       const cond = evaluate(rule.conditions, ctx);
-      if (cond.result === false) {
-        ruleTrace.push({ ruleId: rule.id, status: 'conditions_false', detail: 'conditions not met', conditions: cond.trace });
-        continue;
-      }
+      const usesRing = ruleMetrics(rule).some((m) => ctx.get(m).source === 'ring');
       if (cond.result === null) {
+        const unknown = cond.trace.filter((t) => t.result === null).map((t) => t.metric);
         const staleRing = cond.trace.some((t) => t.result === null && ctx.get(t.metric).source === 'ring');
-        if (staleRing) suppress(rule, 'stale_data', 'ring data not synced yet, so the condition cannot be judged', cond.trace);
-        else ruleTrace.push({ ruleId: rule.id, status: 'conditions_false', detail: 'data not available', conditions: cond.trace });
+        if (staleRing) {
+          steps.add('fresh', 'stop', `${ringLine()} Not in yet: ${unknown.join(', ')}. The rule cannot be judged, so it waits.`);
+          suppress('stale_data', 'ring data not synced yet, so the condition cannot be judged', cond.trace);
+        } else {
+          steps.add('fresh', 'pass', 'Uses no late-arriving ring data.');
+          steps.add('baseline', 'pass', 'Not needed for this check.');
+          steps.add('rule', 'stop', `Nothing to act on: ${unknown.join(', ')} has no value now.`);
+          trace('conditions_false', 'data not available', cond.trace);
+        }
         continue;
       }
+      steps.add('fresh', 'pass', usesRing ? `${ringLine()} Every ring value used is from before that sync.` : 'Uses user input, clock and device status only, which are current.');
+
+      // Step: baseline
       const level = this.ruleGraduation(rule, ctx);
-      if (LEVEL_RANK[level] < LEVEL_RANK[rule.requires.graduation]) {
-        suppress(rule, 'not_graduated', `needs ${rule.requires.graduation} baseline, user is at ${level}`, cond.trace);
+      const need = rule.requires.graduation;
+      const baselineVals = ruleMetrics(rule).filter((m) => m.startsWith('baseline_')).map((m) => `${m} = ${fmt(ctx.get(m).value)}`);
+      const counts = `${g.wornDays} worn days, ${g.sleepNights} nights of sleep`;
+      const short = LEVEL_RANK[level] < LEVEL_RANK[need];
+      if (need === 'none') steps.add('baseline', 'pass', 'This rule does not compare with a baseline.');
+      else if (!short) steps.add('baseline', 'pass', `Needs ${need}, this person is ${level} (${counts}).${level === 'provisional' ? ' Wording is flagged as provisional.' : ''} ${baselineVals.join('; ')}`);
+      else steps.add('baseline', cond.result ? 'stop' : 'warn', `Needs ${need}, this person is ${level} (${counts}). Not enough of their own data yet.`);
+
+      // Step: the rule
+      if (cond.result === false) {
+        steps.add('rule', 'stop', `Conditions not met: ${describeConditions(cond.trace)}.`);
+        trace('conditions_false', 'conditions not met', cond.trace);
         continue;
       }
+      if (short) {
+        suppress('not_graduated', `needs ${need} baseline, user is at ${level}`, cond.trace);
+        continue;
+      }
+      steps.add('rule', 'pass', `Conditions met: ${describeConditions(cond.trace)}.`);
+
       if (rule.kind === 'chart') {
-        charts.push(this.buildChart(rule, ctx));
-        ruleTrace.push({ ruleId: rule.id, status: 'chart', detail: 'chart payload built (display only)', conditions: cond.trace });
+        steps.add('rank', 'pass', 'A chart, not a message: no cap applies.');
+        steps.add('phrase', 'pass', `Fixed caption only: "${rule.template}"`);
+        const chart = this.buildChart(rule, ctx);
+        steps.add('check', chart.guardrail.passed ? 'pass' : 'stop', 'The caption is the one allowed fixed text. No interpretive sentence near the chart.');
+        steps.add('send', 'pass', 'Shown as hourly bars per symptom. Display only: never an input to a message.');
+        charts.push(chart);
+        trace('chart', 'chart payload built (display only)', cond.trace);
         continue;
       }
 
-      const slotValues = Object.fromEntries(Object.entries(rule.slots).map(([k, s]) => [k, ctx.get(s.metric).value]));
+      // Step: rank, cap, quiet hours (then phrase)
+      const slotValues = Object.fromEntries(Object.entries(rule.slots).map(([k, sl]) => [k, ctx.get(sl.metric).value]));
       const phrased = this.phraser.phrase({ rule, slotValues, graduationLevel: level });
-      if (!phrased.ok) {
-        suppress(rule, 'stale_data', `value(s) not visible yet: ${phrased.missing.join(', ')}`, cond.trace);
+      const gate = this.gate(rule, phrased.ok ? phrased.text : '', now);
+      if (gate) {
+        steps.add('rank', 'stop', `Held back (${gate.reason.replace('_', ' ')}): ${gate.detail}.`);
+        suppress(gate.reason, gate.detail, cond.trace);
         continue;
       }
-      const gate = this.gate(rule, phrased.text, now);
-      if (gate) { suppress(rule, gate.reason, gate.detail, cond.trace); continue; }
+      steps.add('rank', 'pass', this.rankSummary(rule, now));
 
+      if (!phrased.ok) {
+        steps.add('phrase', 'stop', `A value for the template has not synced yet: ${phrased.missing.join(', ')}.`);
+        suppress('stale_data', `value(s) not visible yet: ${phrased.missing.join(', ')}`, cond.trace);
+        continue;
+      }
+      steps.add('phrase', 'pass', `${this.phraser.name} filled the approved template: "${phrased.text}"`);
+
+      // Step: guardrail and regulatory check
       const guardrail = checkText(phrased.text, this.data.blockedPatterns, policy, { track: this.track, tag: rule.tag });
       if (!guardrail.passed) {
+        steps.add('check', 'stop', `Blocked: ${guardrail.checks.filter((c) => c.outcome === 'block').map((c) => `${c.category} ("${c.matched}")`).join(', ')}. Logged, not sent.`);
         const b: Blocked = { at: now, ruleId: rule.id, ruleVersion: rule.version, tag: rule.tag, text: phrased.text, guardrail, track: this.track, simulated: true };
         blocked.push(b);
         this.blockedLog.push(b);
-        ruleTrace.push({ ruleId: rule.id, status: 'blocked', detail: guardrail.checks.map((c) => c.category).join(', '), conditions: cond.trace });
+        trace('blocked', guardrail.checks.map((c) => c.category).join(', '), cond.trace);
         continue;
       }
+      const waived = guardrail.checks.filter((c) => c.outcome !== 'block');
+      steps.add('check', 'pass', waived.length
+        ? `Passed in the demo track only: ${waived.map((c) => `${c.category} (${c.outcome})`).join(', ')}. This would be blocked in production.`
+        : `No blocked pattern matched${this.track === 'production' ? ' and no motor-score terms' : ''}.`);
+
+      // Step: send and log
+      steps.add('send', 'pass', `Sent at ${now.slice(11)} and logged with rule ${rule.id} v${rule.version}, ${ruleMetrics(rule).length} inputs with as-of times, tag and check result.`);
+      const decision = steps.list();
       const msg: Message = {
         id: `${rule.id}@${now}`,
         createdAt: now,
@@ -246,17 +310,18 @@ export class Session {
         conditions: cond.trace,
         sourcesShown: rule.sources_shown,
         graduationLevel: level,
-        wordingVariant: rule.requires.graduation !== 'none' && level === 'provisional' ? 'provisional' : 'standard',
+        wordingVariant: need !== 'none' && level === 'provisional' ? 'provisional' : 'standard',
         guardrail,
         approval,
         track: this.track,
         countsTowardCap: !!policy.family_limits[rule.family]?.counts_toward_cap,
+        decision,
         simulated: true,
         userResponse: null,
       };
       messages.push(msg);
       this.sent.push(msg);
-      ruleTrace.push({ ruleId: rule.id, status: 'sent', detail: msg.text, conditions: cond.trace });
+      trace('sent', msg.text, cond.trace);
     }
 
     this.last = {
@@ -358,6 +423,23 @@ export class Session {
       }
     }
     return null;
+  }
+
+  /** Plain summary of why a message got through ranking and caps. */
+  private rankSummary(rule: Rule, now: string): string {
+    const { policy } = this.data;
+    const fam = policy.family_limits[rule.family];
+    const pos = policy.priority_order.indexOf(rule.family);
+    const parts = [fam ? `Family ${rule.family} (${fam.label}), priority ${pos + 1} of ${policy.priority_order.length}.` : `Family ${rule.family}.`];
+    if (fam?.counts_toward_cap) {
+      const level = this.persona.preferences.contact_level;
+      const cap = policy.contact_levels[level].max_essie_started_per_day;
+      const used = this.sent.filter((m) => m.countsTowardCap && dateOf(m.createdAt) === dateOf(now)).length;
+      parts.push(`Contact level ${level.replace(/_/g, ' ')}: ${used} of ${cap} Essie-started messages used today.`);
+    } else if (fam) parts.push('Does not count toward the daily cap.');
+    parts.push(policy.quiet_hours.applies_to.includes(rule.family) ? 'Outside quiet hours.' : 'Quiet hours do not apply.');
+    parts.push('No cool-down or pause in effect.');
+    return parts.join(' ');
   }
 
   private ignoredInARow(): number {

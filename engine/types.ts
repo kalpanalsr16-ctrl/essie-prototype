@@ -166,6 +166,8 @@ export interface Message {
   approval: ApprovalInfo;
   track: Track;
   countsTowardCap: boolean;
+  /** The steps this message went through, in order, with the reason for each. */
+  decision: DecisionStep[];
   simulated: true;
   userResponse: { type: 'dismiss' | 'reply' | 'mark_taken'; at: string; text?: string } | null;
 }
@@ -199,7 +201,19 @@ export interface GraduationInfo {
 }
 
 export type RuleStatus = 'not_applicable' | 'conditions_false' | 'sent' | 'suppressed' | 'blocked' | 'chart';
-export interface RuleTrace { ruleId: string; status: RuleStatus; detail: string; conditions: ConditionTrace[] }
+
+/** One step of the run in docs/01-overview.md, with what was checked and why. */
+export type StepKey = 'allowed' | 'fresh' | 'baseline' | 'rule' | 'rank' | 'phrase' | 'check' | 'send';
+export interface DecisionStep {
+  key: StepKey;
+  title: string;
+  /** pass: went through. stop: the rule ended here. warn: noted, not the reason it stopped. skip: not reached. */
+  status: 'pass' | 'stop' | 'warn' | 'skip';
+  what: string;
+  why: string;
+}
+
+export interface RuleTrace { ruleId: string; status: RuleStatus; detail: string; conditions: ConditionTrace[]; steps: DecisionStep[] }
 
 export interface EvalResult {
   now: string;
