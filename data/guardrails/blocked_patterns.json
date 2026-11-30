@@ -1,0 +1,56 @@
+{
+  "version": "0.1",
+  "note": "Starter patterns for the guardrail checker. Case-insensitive regular expressions. Extend as the may / may-not list grows.",
+  "categories": {
+    "dose_advice": [
+      "\\btake (an? )?extra\\b",
+      "\\bskip (your|the|a) (next )?(dose|tablet|pill)",
+      "\\bdouble (up|your)\\b",
+      "\\b(change|adjust|stop|increase|reduce) (your )?(dose|medication|medicine|tablets?)\\b",
+      "\\bstop taking\\b"
+    ],
+    "symptom_outcome_claim": [
+      "\\b(reduce|improve|ease|relieve|calm|help(s)?( with| your)?)\\b.{0,30}\\b(tremor|slowness|dyskinesia|symptoms?|stiffness)\\b",
+      "\\bto improve your (parkinson|symptom)"
+    ],
+    "causal_language": [
+      "\\bbecause (of )?(your|the|it)\\b",
+      "\\bcaused by\\b",
+      "\\bdue to your (dose|medication|medicine|tablet|sleep|walk)",
+      "\\baffected your\\b",
+      "\\bled to\\b"
+    ],
+    "motor_interpretation": [
+      "\\b(tremor|slowness|dyskinesia)\\b.{0,25}\\b(is|are|was|were)?\\s*(high|higher|low|lower|worse|better|increased|decreased|up|down)\\b",
+      "\\bwearing[- ]off\\b",
+      "\\bpeak[- ]dose\\b",
+      "\\btime[- ]to[- ]on\\b"
+    ],
+    "diagnosis": [
+      "\\bsigns? of\\b",
+      "\\byou may have\\b",
+      "\\bthis means you\\b",
+      "\\bdiagnos",
+      "\\bindicates?\\b"
+    ],
+    "terminology": [
+      "\\bFDA vitals\\b"
+    ],
+    "wording_terms": [
+      "\\bworse\\b",
+      "\\busual(ly)?\\b"
+    ]
+  },
+  "motor_terms_in_production": {
+    "note": "In the production track a message may not mention these terms at all, except the fixed caption of rule I-07.",
+    "terms": [
+      "\\btremor\\b",
+      "\\bslowness\\b",
+      "\\bdyskinesia\\b",
+      "\\bmotor scores?\\b"
+    ],
+    "allowed_exact_text": [
+      "See how each symptom changed hour by hour. Switch views above, or tap a bar for the exact number."
+    ]
+  }
+}

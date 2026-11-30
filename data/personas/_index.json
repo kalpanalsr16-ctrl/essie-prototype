@@ -1,0 +1,54 @@
+{
+ "simulated": true,
+ "personas": [
+  {
+   "id": "existing_all_sources",
+   "label": "Existing user: ring, motor scores and health record",
+   "file": "existing_all_sources.json",
+   "days": 28,
+   "default_now": "2026-11-29T14:30"
+  },
+  {
+   "id": "existing_ring_motor",
+   "label": "Existing user: ring and motor scores",
+   "file": "existing_ring_motor.json",
+   "days": 28,
+   "default_now": "2026-11-29T14:30"
+  },
+  {
+   "id": "existing_ring_record",
+   "label": "Existing user: ring and health record",
+   "file": "existing_ring_record.json",
+   "days": 28,
+   "default_now": "2026-11-29T14:30"
+  },
+  {
+   "id": "existing_ring_only",
+   "label": "Existing user: ring only (wellness member)",
+   "file": "existing_ring_only.json",
+   "days": 28,
+   "default_now": "2026-11-29T14:30"
+  },
+  {
+   "id": "new_user_day0",
+   "label": "New user, day 0: signed up, nothing connected",
+   "file": "new_user_day0.json",
+   "days": 0,
+   "default_now": "2026-11-02T09:00"
+  },
+  {
+   "id": "new_user_day3",
+   "label": "New user, day 3: ring paired, baseline not ready",
+   "file": "new_user_day3.json",
+   "days": 3,
+   "default_now": "2026-11-04T19:30"
+  },
+  {
+   "id": "new_user_day14",
+   "label": "New user, day 14: provisional baseline",
+   "file": "new_user_day14.json",
+   "days": 14,
+   "default_now": "2026-11-15T19:30"
+  }
+ ]
+}

@@ -1,0 +1,2955 @@
+{
+ "simulated": true,
+ "id": "existing_ring_only",
+ "label": "Existing user: ring only (wellness member)",
+ "description": "No Parkinson's diagnosis. Ring, derived metrics and user input only. No medication.",
+ "profile": {
+  "display_name": "Ana",
+  "age": 41,
+  "weight_kg": 62,
+  "height_cm": 168,
+  "sex": "female",
+  "region": "US",
+  "locale": "en-US",
+  "timezone": "America/New_York"
+ },
+ "account_created": "2026-11-02T08:10",
+ "consents": {
+  "terms": true,
+  "privacy": true,
+  "share_with_motion_scoring_partner": false,
+  "notifications_permission": true,
+  "bluetooth": true,
+  "microphone": true,
+  "health_record_authorised": false
+ },
+ "preferences": {
+  "contact_level": "gentle_rhythm",
+  "voice": true,
+  "check_in_time": "19:00",
+  "quiet_hours": {
+   "start": "21:30",
+   "end": "07:00"
+  }
+ },
+ "setup": {
+  "ring": {
+   "paired": true,
+   "model": "Essara Ring (simulated)",
+   "firmware": "1.0.0-sim",
+   "paired_at": "2026-11-02T08:40"
+  },
+  "motion_scoring": {
+   "status": "not_applicable"
+  },
+  "health_record": {
+   "connected": false,
+   "last_refresh": null
+  },
+  "vitals_page_opened": true,
+  "medication_declined": false
+ },
+ "medication": [],
+ "health_record": null,
+ "history_days": [
+  {
+   "day": 1,
+   "date": "2026-11-02",
+   "weekday": "Monday",
+   "ring_worn_hours": 21.9,
+   "sleep": {
+    "in_bed_min": 427,
+    "sleep_min": 384,
+    "quality_pct": 68,
+    "bedtime": "22:00",
+    "wake": "05:07"
+   },
+   "vitals": {
+    "resting_hr": 62,
+    "hrv_ms": 52,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    270,
+    501,
+    693,
+    722,
+    475,
+    587,
+    656,
+    506,
+    674,
+    644,
+    671,
+    647,
+    407,
+    222,
+    71,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1891,
+    "distance_km": 5.81,
+    "vo2max": 37.9,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:25",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:32",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "19:03",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 2,
+   "date": "2026-11-03",
+   "weekday": "Tuesday",
+   "ring_worn_hours": 16.2,
+   "sleep": {
+    "in_bed_min": 469,
+    "sleep_min": 432,
+    "quality_pct": 75,
+    "bedtime": "22:34",
+    "wake": "06:23"
+   },
+   "vitals": {
+    "resting_hr": 61,
+    "hrv_ms": 48,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    249,
+    608,
+    613,
+    716,
+    619,
+    574,
+    471,
+    516,
+    738,
+    592,
+    638,
+    419,
+    384,
+    201,
+    76,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1876,
+    "distance_km": 5.56,
+    "vo2max": 38.0,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 12,
+     "type": "body scan",
+     "stress_before": 56,
+     "stress_after": 48
+    }
+   ],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:13",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "13:02",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "19:30",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 3,
+   "date": "2026-11-04",
+   "weekday": "Wednesday",
+   "ring_worn_hours": 17.6,
+   "sleep": {
+    "in_bed_min": 446,
+    "sleep_min": 408,
+    "quality_pct": 78,
+    "bedtime": "22:47",
+    "wake": "06:13"
+   },
+   "vitals": {
+    "resting_hr": 62,
+    "hrv_ms": 54,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    210,
+    478,
+    550,
+    608,
+    555,
+    2534,
+    475,
+    647,
+    562,
+    693,
+    397,
+    504,
+    281,
+    164,
+    60,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1935,
+    "distance_km": 6.54,
+    "vo2max": 38.1,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 12,
+     "type": "guided calm",
+     "stress_before": 57,
+     "stress_after": 50
+    }
+   ],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 20,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:11",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "13:02",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "18:19",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 4,
+   "date": "2026-11-05",
+   "weekday": "Thursday",
+   "ring_worn_hours": 18.1,
+   "sleep": {
+    "in_bed_min": 460,
+    "sleep_min": 416,
+    "quality_pct": 74,
+    "bedtime": "23:06",
+    "wake": "06:46"
+   },
+   "vitals": {
+    "resting_hr": 61,
+    "hrv_ms": 50,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    344,
+    641,
+    638,
+    729,
+    586,
+    534,
+    532,
+    605,
+    465,
+    706,
+    1500,
+    655,
+    316,
+    200,
+    90,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1927,
+    "distance_km": 6.41,
+    "vo2max": 37.9,
+    "mindfulness_min": 10
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 10,
+     "type": "body scan",
+     "stress_before": 50,
+     "stress_after": 45
+    }
+   ],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 10,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:41",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "12:13",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "18:40",
+     "kind": "dinner",
+     "composition": "vegetable curry"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 5,
+   "date": "2026-11-06",
+   "weekday": "Friday",
+   "ring_worn_hours": 21.3,
+   "sleep": {
+    "in_bed_min": 484,
+    "sleep_min": 433,
+    "quality_pct": 68,
+    "bedtime": "22:28",
+    "wake": "06:32"
+   },
+   "vitals": {
+    "resting_hr": 63,
+    "hrv_ms": 54,
+    "spo2_pct": 99,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    319,
+    634,
+    623,
+    510,
+    608,
+    549,
+    536,
+    483,
+    715,
+    597,
+    704,
+    443,
+    314,
+    193,
+    85,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1872,
+    "distance_km": 5.48,
+    "vo2max": 38.0,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 12,
+     "type": "guided calm",
+     "stress_before": 51,
+     "stress_after": 40
+    }
+   ],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:33",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:08",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "18:46",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 6,
+   "date": "2026-11-07",
+   "weekday": "Saturday",
+   "ring_worn_hours": 20.5,
+   "sleep": {
+    "in_bed_min": 486,
+    "sleep_min": 450,
+    "quality_pct": 71,
+    "bedtime": "22:08",
+    "wake": "06:14"
+   },
+   "vitals": {
+    "resting_hr": 62,
+    "hrv_ms": 49,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    212,
+    307,
+    386,
+    451,
+    434,
+    2528,
+    431,
+    406,
+    499,
+    366,
+    406,
+    383,
+    305,
+    149,
+    49,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1872,
+    "distance_km": 5.48,
+    "vo2max": 38.1,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 20,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:31",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "12:13",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "18:42",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "okay",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 7,
+   "date": "2026-11-08",
+   "weekday": "Sunday",
+   "ring_worn_hours": 17.2,
+   "sleep": {
+    "in_bed_min": 455,
+    "sleep_min": 404,
+    "quality_pct": 86,
+    "bedtime": "22:47",
+    "wake": "06:22"
+   },
+   "vitals": {
+    "resting_hr": 62,
+    "hrv_ms": 51,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.4
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    290,
+    560,
+    631,
+    684,
+    497,
+    629,
+    594,
+    512,
+    615,
+    602,
+    1663,
+    417,
+    325,
+    160,
+    83,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1914,
+    "distance_km": 6.2,
+    "vo2max": 38.0,
+    "mindfulness_min": 5
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 5,
+     "type": "guided calm",
+     "stress_before": 60,
+     "stress_after": 47
+    }
+   ],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 12,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:19",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "13:04",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "18:25",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 8,
+   "date": "2026-11-09",
+   "weekday": "Monday",
+   "ring_worn_hours": 18.5,
+   "sleep": {
+    "in_bed_min": 501,
+    "sleep_min": 451,
+    "quality_pct": 64,
+    "bedtime": "22:27",
+    "wake": "06:48"
+   },
+   "vitals": {
+    "resting_hr": 64,
+    "hrv_ms": 50,
+    "spo2_pct": 97,
+    "temp_delta_c": 0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    223,
+    371,
+    412,
+    603,
+    523,
+    1749,
+    427,
+    386,
+    422,
+    606,
+    429,
+    431,
+    368,
+    154,
+    60,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1865,
+    "distance_km": 5.37,
+    "vo2max": 37.5,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 12,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:35",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:44",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:28",
+     "kind": "dinner",
+     "composition": "vegetable curry"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "okay",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 9,
+   "date": "2026-11-10",
+   "weekday": "Tuesday",
+   "ring_worn_hours": 16.2,
+   "sleep": {
+    "in_bed_min": 496,
+    "sleep_min": 447,
+    "quality_pct": 73,
+    "bedtime": "22:37",
+    "wake": "06:53"
+   },
+   "vitals": {
+    "resting_hr": 57,
+    "hrv_ms": 49,
+    "spo2_pct": 97,
+    "temp_delta_c": 0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    268,
+    391,
+    622,
+    602,
+    698,
+    703,
+    388,
+    481,
+    513,
+    711,
+    514,
+    431,
+    299,
+    189,
+    71,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1852,
+    "distance_km": 5.16,
+    "vo2max": 37.9,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:52",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:09",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "18:49",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 10,
+   "date": "2026-11-11",
+   "weekday": "Wednesday",
+   "ring_worn_hours": 18.7,
+   "sleep": {
+    "in_bed_min": 477,
+    "sleep_min": 427,
+    "quality_pct": 66,
+    "bedtime": "21:42",
+    "wake": "05:39"
+   },
+   "vitals": {
+    "resting_hr": 58,
+    "hrv_ms": 53,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    275,
+    510,
+    458,
+    681,
+    487,
+    762,
+    475,
+    507,
+    688,
+    705,
+    561,
+    501,
+    282,
+    194,
+    91,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1865,
+    "distance_km": 5.38,
+    "vo2max": 37.5,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 12,
+     "type": "guided calm",
+     "stress_before": 53,
+     "stress_after": 48
+    }
+   ],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:42",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "13:13",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "18:18",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 11,
+   "date": "2026-11-12",
+   "weekday": "Thursday",
+   "ring_worn_hours": 13.1,
+   "sleep": {
+    "in_bed_min": 445,
+    "sleep_min": 392,
+    "quality_pct": 77,
+    "bedtime": "22:51",
+    "wake": "06:16"
+   },
+   "vitals": {
+    "resting_hr": 62,
+    "hrv_ms": 51,
+    "spo2_pct": 97,
+    "temp_delta_c": 0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    168,
+    430,
+    446,
+    505,
+    507,
+    2007,
+    424,
+    477,
+    461,
+    443,
+    448,
+    411,
+    227,
+    176,
+    54,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1866,
+    "distance_km": 5.39,
+    "vo2max": 38.0,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 12,
+     "type": "body scan",
+     "stress_before": 43,
+     "stress_after": 39
+    }
+   ],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 15,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:10",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:43",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "19:09",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 12,
+   "date": "2026-11-13",
+   "weekday": "Friday",
+   "ring_worn_hours": 16.0,
+   "sleep": {
+    "in_bed_min": 424,
+    "sleep_min": 382,
+    "quality_pct": 82,
+    "bedtime": "22:52",
+    "wake": "05:56"
+   },
+   "vitals": {
+    "resting_hr": 63,
+    "hrv_ms": 50,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    205,
+    395,
+    412,
+    446,
+    550,
+    2099,
+    532,
+    535,
+    477,
+    538,
+    603,
+    344,
+    269,
+    189,
+    53,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1887,
+    "distance_km": 5.74,
+    "vo2max": 38.4,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 12,
+     "type": "guided calm",
+     "stress_before": 57,
+     "stress_after": 45
+    }
+   ],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 15,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:16",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:51",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "19:11",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 13,
+   "date": "2026-11-14",
+   "weekday": "Saturday",
+   "ring_worn_hours": 21.5,
+   "sleep": {
+    "in_bed_min": 490,
+    "sleep_min": 443,
+    "quality_pct": 78,
+    "bedtime": "23:47",
+    "wake": "07:57"
+   },
+   "vitals": {
+    "resting_hr": 60,
+    "hrv_ms": 51,
+    "spo2_pct": 98,
+    "temp_delta_c": 0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    425,
+    715,
+    614,
+    694,
+    749,
+    673,
+    724,
+    710,
+    744,
+    970,
+    649,
+    574,
+    467,
+    214,
+    78,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1948,
+    "distance_km": 6.75,
+    "vo2max": 37.9,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "08:04",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:58",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "19:12",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 14,
+   "date": "2026-11-15",
+   "weekday": "Sunday",
+   "ring_worn_hours": 16.2,
+   "sleep": {
+    "in_bed_min": 451,
+    "sleep_min": 405,
+    "quality_pct": 75,
+    "bedtime": "22:10",
+    "wake": "05:41"
+   },
+   "vitals": {
+    "resting_hr": 63,
+    "hrv_ms": 47,
+    "spo2_pct": 96,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    207,
+    484,
+    367,
+    514,
+    401,
+    490,
+    434,
+    393,
+    532,
+    583,
+    546,
+    415,
+    350,
+    202,
+    61,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1812,
+    "distance_km": 4.48,
+    "vo2max": 38.0,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:34",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "12:28",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:47",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 15,
+   "date": "2026-11-16",
+   "weekday": "Monday",
+   "ring_worn_hours": 17.1,
+   "sleep": {
+    "in_bed_min": 421,
+    "sleep_min": 381,
+    "quality_pct": 78,
+    "bedtime": "22:54",
+    "wake": "05:55"
+   },
+   "vitals": {
+    "resting_hr": 62,
+    "hrv_ms": 56,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    333,
+    411,
+    481,
+    677,
+    627,
+    3084,
+    375,
+    481,
+    523,
+    469,
+    577,
+    579,
+    315,
+    190,
+    61,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1956,
+    "distance_km": 6.89,
+    "vo2max": 38.2,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 25,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:58",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:43",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "18:29",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 16,
+   "date": "2026-11-17",
+   "weekday": "Tuesday",
+   "ring_worn_hours": 18.5,
+   "sleep": {
+    "in_bed_min": 469,
+    "sleep_min": 426,
+    "quality_pct": 75,
+    "bedtime": "21:46",
+    "wake": "05:35"
+   },
+   "vitals": {
+    "resting_hr": 61,
+    "hrv_ms": 49,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    251,
+    451,
+    598,
+    537,
+    533,
+    599,
+    650,
+    509,
+    726,
+    703,
+    1710,
+    545,
+    343,
+    226,
+    96,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1924,
+    "distance_km": 6.36,
+    "vo2max": 38.0,
+    "mindfulness_min": 5
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 5,
+     "type": "guided calm",
+     "stress_before": 56,
+     "stress_after": 47
+    }
+   ],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 10,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:48",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:56",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "18:10",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 17,
+   "date": "2026-11-18",
+   "weekday": "Wednesday",
+   "ring_worn_hours": 19.6,
+   "sleep": {
+    "in_bed_min": 469,
+    "sleep_min": 420,
+    "quality_pct": 75,
+    "bedtime": "22:01",
+    "wake": "05:50"
+   },
+   "vitals": {
+    "resting_hr": 61,
+    "hrv_ms": 48,
+    "spo2_pct": 96,
+    "temp_delta_c": -0.3
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    387,
+    494,
+    566,
+    660,
+    595,
+    910,
+    719,
+    523,
+    675,
+    825,
+    2705,
+    566,
+    350,
+    220,
+    84,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 2005,
+    "distance_km": 7.71,
+    "vo2max": 37.7,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 20,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:37",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:46",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "19:11",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 18,
+   "date": "2026-11-19",
+   "weekday": "Thursday",
+   "ring_worn_hours": 20.7,
+   "sleep": {
+    "in_bed_min": 506,
+    "sleep_min": 456,
+    "quality_pct": 70,
+    "bedtime": "22:32",
+    "wake": "06:58"
+   },
+   "vitals": {
+    "resting_hr": 61,
+    "hrv_ms": 53,
+    "spo2_pct": 96,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    291,
+    507,
+    655,
+    636,
+    491,
+    713,
+    448,
+    621,
+    677,
+    730,
+    2605,
+    520,
+    391,
+    232,
+    73,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1974,
+    "distance_km": 7.19,
+    "vo2max": 37.8,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 12,
+     "type": "guided calm",
+     "stress_before": 49,
+     "stress_after": 41
+    }
+   ],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 20,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:41",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:06",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "19:06",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 19,
+   "date": "2026-11-20",
+   "weekday": "Friday",
+   "ring_worn_hours": 16.5,
+   "sleep": {
+    "in_bed_min": 450,
+    "sleep_min": 409,
+    "quality_pct": 76,
+    "bedtime": "21:41",
+    "wake": "05:11"
+   },
+   "vitals": {
+    "resting_hr": 64,
+    "hrv_ms": 50,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.3
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    269,
+    525,
+    499,
+    584,
+    667,
+    711,
+    584,
+    637,
+    729,
+    693,
+    1486,
+    410,
+    452,
+    231,
+    79,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1928,
+    "distance_km": 6.42,
+    "vo2max": 38.5,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 10,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:54",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:46",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "19:10",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 20,
+   "date": "2026-11-21",
+   "weekday": "Saturday",
+   "ring_worn_hours": 19.2,
+   "sleep": {
+    "in_bed_min": 430,
+    "sleep_min": 384,
+    "quality_pct": 71,
+    "bedtime": "23:01",
+    "wake": "06:11"
+   },
+   "vitals": {
+    "resting_hr": 64,
+    "hrv_ms": 53,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    249,
+    398,
+    380,
+    507,
+    432,
+    2420,
+    301,
+    370,
+    419,
+    573,
+    454,
+    378,
+    266,
+    191,
+    50,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1875,
+    "distance_km": 5.54,
+    "vo2max": 37.3,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 20,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:21",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:38",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "18:40",
+     "kind": "dinner",
+     "composition": "vegetable curry"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 21,
+   "date": "2026-11-22",
+   "weekday": "Sunday",
+   "ring_worn_hours": 16.5,
+   "sleep": {
+    "in_bed_min": 450,
+    "sleep_min": 400,
+    "quality_pct": 67,
+    "bedtime": "22:49",
+    "wake": "06:19"
+   },
+   "vitals": {
+    "resting_hr": 60,
+    "hrv_ms": 52,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    277,
+    650,
+    658,
+    632,
+    727,
+    1647,
+    628,
+    741,
+    772,
+    915,
+    560,
+    728,
+    428,
+    266,
+    70,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1979,
+    "distance_km": 7.27,
+    "vo2max": 38.2,
+    "mindfulness_min": 5
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 5,
+     "type": "body scan",
+     "stress_before": 52,
+     "stress_after": 45
+    }
+   ],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 10,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:36",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:53",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:22",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 22,
+   "date": "2026-11-23",
+   "weekday": "Monday",
+   "ring_worn_hours": 17.4,
+   "sleep": {
+    "in_bed_min": 441,
+    "sleep_min": 392,
+    "quality_pct": 79,
+    "bedtime": "23:16",
+    "wake": "06:37"
+   },
+   "vitals": {
+    "resting_hr": 65,
+    "hrv_ms": 48,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    275,
+    551,
+    817,
+    577,
+    674,
+    1836,
+    585,
+    546,
+    572,
+    678,
+    635,
+    512,
+    360,
+    305,
+    103,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1949,
+    "distance_km": 6.77,
+    "vo2max": 38.1,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 12,
+     "type": "breathing",
+     "stress_before": 49,
+     "stress_after": 42
+    }
+   ],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 10,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:52",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "12:06",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:43",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 23,
+   "date": "2026-11-24",
+   "weekday": "Tuesday",
+   "ring_worn_hours": 14.9,
+   "sleep": {
+    "in_bed_min": 468,
+    "sleep_min": 422,
+    "quality_pct": 67,
+    "bedtime": "23:09",
+    "wake": "06:57"
+   },
+   "vitals": {
+    "resting_hr": 63,
+    "hrv_ms": 50,
+    "spo2_pct": 96,
+    "temp_delta_c": -0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    315,
+    448,
+    781,
+    704,
+    810,
+    859,
+    442,
+    710,
+    618,
+    782,
+    519,
+    441,
+    412,
+    243,
+    99,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1911,
+    "distance_km": 6.14,
+    "vo2max": 37.6,
+    "mindfulness_min": 5
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 5,
+     "type": "body scan",
+     "stress_before": 53,
+     "stress_after": 46
+    }
+   ],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:53",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:41",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "18:44",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 24,
+   "date": "2026-11-25",
+   "weekday": "Wednesday",
+   "ring_worn_hours": 17.2,
+   "sleep": {
+    "in_bed_min": 418,
+    "sleep_min": 377,
+    "quality_pct": 70,
+    "bedtime": "23:15",
+    "wake": "06:13"
+   },
+   "vitals": {
+    "resting_hr": 62,
+    "hrv_ms": 50,
+    "spo2_pct": 97,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    300,
+    695,
+    657,
+    702,
+    720,
+    850,
+    523,
+    701,
+    600,
+    893,
+    629,
+    529,
+    562,
+    275,
+    79,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1935,
+    "distance_km": 6.54,
+    "vo2max": 37.7,
+    "mindfulness_min": 10
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 10,
+     "type": "guided calm",
+     "stress_before": 47,
+     "stress_after": 33
+    }
+   ],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:44",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "12:14",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "19:28",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "okay",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 25,
+   "date": "2026-11-26",
+   "weekday": "Thursday",
+   "ring_worn_hours": 15.8,
+   "sleep": {
+    "in_bed_min": 477,
+    "sleep_min": 438,
+    "quality_pct": 67,
+    "bedtime": "22:46",
+    "wake": "06:43"
+   },
+   "vitals": {
+    "resting_hr": 62,
+    "hrv_ms": 55,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    282,
+    549,
+    586,
+    408,
+    562,
+    1535,
+    483,
+    515,
+    633,
+    479,
+    635,
+    455,
+    402,
+    212,
+    81,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1894,
+    "distance_km": 5.86,
+    "vo2max": 37.8,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "21:10",
+     "minutes": 12,
+     "type": "breathing",
+     "stress_before": 45,
+     "stress_after": 31
+    }
+   ],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 10,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:31",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:15",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "18:34",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "good",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 26,
+   "date": "2026-11-27",
+   "weekday": "Friday",
+   "ring_worn_hours": 14.5,
+   "sleep": {
+    "in_bed_min": 425,
+    "sleep_min": 380,
+    "quality_pct": 69,
+    "bedtime": "22:48",
+    "wake": "05:53"
+   },
+   "vitals": {
+    "resting_hr": 61,
+    "hrv_ms": 52,
+    "spo2_pct": 97,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    356,
+    465,
+    759,
+    790,
+    799,
+    606,
+    646,
+    673,
+    536,
+    867,
+    728,
+    547,
+    443,
+    254,
+    68,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1927,
+    "distance_km": 6.4,
+    "vo2max": 37.7,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:39",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:01",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "18:57",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "okay",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 27,
+   "date": "2026-11-28",
+   "weekday": "Saturday",
+   "ring_worn_hours": 17.5,
+   "sleep": {
+    "in_bed_min": 488,
+    "sleep_min": 440,
+    "quality_pct": 73,
+    "bedtime": "22:49",
+    "wake": "06:57"
+   },
+   "vitals": {
+    "resting_hr": 60,
+    "hrv_ms": 49,
+    "spo2_pct": 96,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    256,
+    402,
+    373,
+    351,
+    463,
+    448,
+    341,
+    502,
+    545,
+    556,
+    3033,
+    336,
+    301,
+    137,
+    54,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1907,
+    "distance_km": 6.07,
+    "vo2max": 37.4,
+    "mindfulness_min": 10
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 10,
+     "type": "guided calm",
+     "stress_before": 49,
+     "stress_after": 37
+    }
+   ],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 25,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:14",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:36",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "19:16",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 28,
+   "date": "2026-11-29",
+   "weekday": "Sunday",
+   "ring_worn_hours": 19.2,
+   "sleep": {
+    "in_bed_min": 386,
+    "sleep_min": 341,
+    "quality_pct": 58,
+    "bedtime": "23:59",
+    "wake": "06:25"
+   },
+   "vitals": {
+    "resting_hr": 69,
+    "hrv_ms": 53,
+    "spo2_pct": 97,
+    "temp_delta_c": 0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    91,
+    182,
+    212,
+    234,
+    167,
+    1215,
+    194,
+    160,
+    470,
+    402,
+    450,
+    315,
+    308,
+    140,
+    56,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1860,
+    "distance_km": 5.29,
+    "vo2max": 37.7,
+    "mindfulness_min": 10
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 10,
+     "type": "breathing",
+     "stress_before": 52,
+     "stress_after": 41
+    }
+   ],
+   "activities": [
+    {
+     "start": "15:40",
+     "minutes": 15,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:21",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:11",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "18:20",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [],
+   "mood": {
+    "mood": "low",
+    "energy": 5
+   },
+   "motor_scores": null
+  }
+ ],
+ "device_timeline": [
+  {
+   "at": "2026-11-28T07:00",
+   "battery_pct": 100,
+   "connected": true,
+   "last_sync": "2026-11-28T06:45"
+  },
+  {
+   "at": "2026-11-28T07:30",
+   "battery_pct": 98,
+   "connected": true,
+   "last_sync": "2026-11-28T07:15"
+  },
+  {
+   "at": "2026-11-28T08:00",
+   "battery_pct": 97,
+   "connected": true,
+   "last_sync": "2026-11-28T07:45"
+  },
+  {
+   "at": "2026-11-28T08:30",
+   "battery_pct": 95,
+   "connected": true,
+   "last_sync": "2026-11-28T08:15"
+  },
+  {
+   "at": "2026-11-28T09:00",
+   "battery_pct": 93,
+   "connected": true,
+   "last_sync": "2026-11-28T08:45"
+  },
+  {
+   "at": "2026-11-28T09:30",
+   "battery_pct": 92,
+   "connected": true,
+   "last_sync": "2026-11-28T09:15"
+  },
+  {
+   "at": "2026-11-28T10:00",
+   "battery_pct": 90,
+   "connected": true,
+   "last_sync": "2026-11-28T09:45"
+  },
+  {
+   "at": "2026-11-28T10:30",
+   "battery_pct": 88,
+   "connected": true,
+   "last_sync": "2026-11-28T10:15"
+  },
+  {
+   "at": "2026-11-28T11:00",
+   "battery_pct": 87,
+   "connected": true,
+   "last_sync": "2026-11-28T10:45"
+  },
+  {
+   "at": "2026-11-28T11:30",
+   "battery_pct": 85,
+   "connected": true,
+   "last_sync": "2026-11-28T11:15"
+  },
+  {
+   "at": "2026-11-28T12:00",
+   "battery_pct": 84,
+   "connected": true,
+   "last_sync": "2026-11-28T11:45"
+  },
+  {
+   "at": "2026-11-28T12:30",
+   "battery_pct": 82,
+   "connected": true,
+   "last_sync": "2026-11-28T12:15"
+  },
+  {
+   "at": "2026-11-28T13:00",
+   "battery_pct": 80,
+   "connected": true,
+   "last_sync": "2026-11-28T12:45"
+  },
+  {
+   "at": "2026-11-28T13:30",
+   "battery_pct": 79,
+   "connected": true,
+   "last_sync": "2026-11-28T13:15"
+  },
+  {
+   "at": "2026-11-28T14:00",
+   "battery_pct": 77,
+   "connected": true,
+   "last_sync": "2026-11-28T13:45"
+  },
+  {
+   "at": "2026-11-28T14:30",
+   "battery_pct": 75,
+   "connected": true,
+   "last_sync": "2026-11-28T14:15"
+  },
+  {
+   "at": "2026-11-28T15:00",
+   "battery_pct": 74,
+   "connected": true,
+   "last_sync": "2026-11-28T14:45"
+  },
+  {
+   "at": "2026-11-28T15:30",
+   "battery_pct": 72,
+   "connected": true,
+   "last_sync": "2026-11-28T15:15"
+  },
+  {
+   "at": "2026-11-28T16:00",
+   "battery_pct": 70,
+   "connected": true,
+   "last_sync": "2026-11-28T15:45"
+  },
+  {
+   "at": "2026-11-28T16:30",
+   "battery_pct": 69,
+   "connected": true,
+   "last_sync": "2026-11-28T16:15"
+  },
+  {
+   "at": "2026-11-28T17:00",
+   "battery_pct": 67,
+   "connected": true,
+   "last_sync": "2026-11-28T16:45"
+  },
+  {
+   "at": "2026-11-28T17:30",
+   "battery_pct": 65,
+   "connected": true,
+   "last_sync": "2026-11-28T17:15"
+  },
+  {
+   "at": "2026-11-28T18:00",
+   "battery_pct": 64,
+   "connected": true,
+   "last_sync": "2026-11-28T17:45"
+  },
+  {
+   "at": "2026-11-28T18:30",
+   "battery_pct": 62,
+   "connected": true,
+   "last_sync": "2026-11-28T18:15"
+  },
+  {
+   "at": "2026-11-28T19:00",
+   "battery_pct": 60,
+   "connected": true,
+   "last_sync": "2026-11-28T18:45"
+  },
+  {
+   "at": "2026-11-28T19:30",
+   "battery_pct": 59,
+   "connected": true,
+   "last_sync": "2026-11-28T19:15"
+  },
+  {
+   "at": "2026-11-28T20:00",
+   "battery_pct": 57,
+   "connected": true,
+   "last_sync": "2026-11-28T19:45"
+  },
+  {
+   "at": "2026-11-28T20:30",
+   "battery_pct": 55,
+   "connected": true,
+   "last_sync": "2026-11-28T20:15"
+  },
+  {
+   "at": "2026-11-28T21:00",
+   "battery_pct": 54,
+   "connected": true,
+   "last_sync": "2026-11-28T20:45"
+  },
+  {
+   "at": "2026-11-28T21:30",
+   "battery_pct": 52,
+   "connected": true,
+   "last_sync": "2026-11-28T21:15"
+  },
+  {
+   "at": "2026-11-28T22:00",
+   "battery_pct": 50,
+   "connected": true,
+   "last_sync": "2026-11-28T21:45"
+  },
+  {
+   "at": "2026-11-28T22:30",
+   "battery_pct": 49,
+   "connected": true,
+   "last_sync": "2026-11-28T22:15"
+  },
+  {
+   "at": "2026-11-28T23:00",
+   "battery_pct": 47,
+   "connected": true,
+   "last_sync": "2026-11-28T22:45"
+  },
+  {
+   "at": "2026-11-28T23:30",
+   "battery_pct": 46,
+   "connected": true,
+   "last_sync": "2026-11-28T23:15"
+  },
+  {
+   "at": "2026-11-29T00:00",
+   "battery_pct": 44,
+   "connected": true,
+   "last_sync": "2026-11-28T23:45"
+  },
+  {
+   "at": "2026-11-29T00:30",
+   "battery_pct": 42,
+   "connected": true,
+   "last_sync": "2026-11-29T00:15"
+  },
+  {
+   "at": "2026-11-29T01:00",
+   "battery_pct": 41,
+   "connected": true,
+   "last_sync": "2026-11-29T00:45"
+  },
+  {
+   "at": "2026-11-29T01:30",
+   "battery_pct": 39,
+   "connected": true,
+   "last_sync": "2026-11-29T01:15"
+  },
+  {
+   "at": "2026-11-29T02:00",
+   "battery_pct": 37,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T02:30",
+   "battery_pct": 36,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T03:00",
+   "battery_pct": 34,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T03:30",
+   "battery_pct": 32,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T04:00",
+   "battery_pct": 31,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T04:30",
+   "battery_pct": 29,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T05:00",
+   "battery_pct": 27,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T05:30",
+   "battery_pct": 26,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T06:00",
+   "battery_pct": 24,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T06:30",
+   "battery_pct": 22,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T07:00",
+   "battery_pct": 21,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T07:30",
+   "battery_pct": 19,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T08:00",
+   "battery_pct": 18,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T08:30",
+   "battery_pct": 16,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T09:00",
+   "battery_pct": 14,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T09:30",
+   "battery_pct": 13,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T10:00",
+   "battery_pct": 20,
+   "connected": true,
+   "last_sync": "2026-11-29T09:45"
+  },
+  {
+   "at": "2026-11-29T10:30",
+   "battery_pct": 36,
+   "connected": true,
+   "last_sync": "2026-11-29T10:15"
+  },
+  {
+   "at": "2026-11-29T11:00",
+   "battery_pct": 52,
+   "connected": true,
+   "last_sync": "2026-11-29T10:45"
+  },
+  {
+   "at": "2026-11-29T11:30",
+   "battery_pct": 68,
+   "connected": true,
+   "last_sync": "2026-11-29T11:15"
+  },
+  {
+   "at": "2026-11-29T12:00",
+   "battery_pct": 84,
+   "connected": true,
+   "last_sync": "2026-11-29T11:45"
+  },
+  {
+   "at": "2026-11-29T12:30",
+   "battery_pct": 100,
+   "connected": true,
+   "last_sync": "2026-11-29T12:15"
+  },
+  {
+   "at": "2026-11-29T13:00",
+   "battery_pct": 98,
+   "connected": true,
+   "last_sync": "2026-11-29T12:45"
+  },
+  {
+   "at": "2026-11-29T13:30",
+   "battery_pct": 97,
+   "connected": true,
+   "last_sync": "2026-11-29T13:15"
+  },
+  {
+   "at": "2026-11-29T14:00",
+   "battery_pct": 95,
+   "connected": true,
+   "last_sync": "2026-11-29T13:45"
+  },
+  {
+   "at": "2026-11-29T14:30",
+   "battery_pct": 93,
+   "connected": true,
+   "last_sync": "2026-11-29T14:15"
+  },
+  {
+   "at": "2026-11-29T15:00",
+   "battery_pct": 92,
+   "connected": true,
+   "last_sync": "2026-11-29T14:45"
+  },
+  {
+   "at": "2026-11-29T15:30",
+   "battery_pct": 90,
+   "connected": true,
+   "last_sync": "2026-11-29T15:15"
+  },
+  {
+   "at": "2026-11-29T16:00",
+   "battery_pct": 88,
+   "connected": true,
+   "last_sync": "2026-11-29T15:45"
+  },
+  {
+   "at": "2026-11-29T16:30",
+   "battery_pct": 87,
+   "connected": true,
+   "last_sync": "2026-11-29T16:15"
+  },
+  {
+   "at": "2026-11-29T17:00",
+   "battery_pct": 85,
+   "connected": true,
+   "last_sync": "2026-11-29T16:45"
+  },
+  {
+   "at": "2026-11-29T17:30",
+   "battery_pct": 84,
+   "connected": true,
+   "last_sync": "2026-11-29T17:15"
+  },
+  {
+   "at": "2026-11-29T18:00",
+   "battery_pct": 82,
+   "connected": true,
+   "last_sync": "2026-11-29T17:45"
+  },
+  {
+   "at": "2026-11-29T18:30",
+   "battery_pct": 80,
+   "connected": true,
+   "last_sync": "2026-11-29T18:15"
+  },
+  {
+   "at": "2026-11-29T19:00",
+   "battery_pct": 79,
+   "connected": true,
+   "last_sync": "2026-11-29T18:45"
+  },
+  {
+   "at": "2026-11-29T19:30",
+   "battery_pct": 77,
+   "connected": true,
+   "last_sync": "2026-11-29T19:15"
+  },
+  {
+   "at": "2026-11-29T20:00",
+   "battery_pct": 75,
+   "connected": true,
+   "last_sync": "2026-11-29T19:45"
+  },
+  {
+   "at": "2026-11-29T20:30",
+   "battery_pct": 74,
+   "connected": true,
+   "last_sync": "2026-11-29T20:15"
+  },
+  {
+   "at": "2026-11-29T21:00",
+   "battery_pct": 72,
+   "connected": true,
+   "last_sync": "2026-11-29T20:45"
+  },
+  {
+   "at": "2026-11-29T21:30",
+   "battery_pct": 70,
+   "connected": true,
+   "last_sync": "2026-11-29T21:15"
+  },
+  {
+   "at": "2026-11-29T22:00",
+   "battery_pct": 69,
+   "connected": true,
+   "last_sync": "2026-11-29T21:45"
+  },
+  {
+   "at": "2026-11-29T22:30",
+   "battery_pct": 67,
+   "connected": true,
+   "last_sync": "2026-11-29T22:15"
+  },
+  {
+   "at": "2026-11-29T23:00",
+   "battery_pct": 65,
+   "connected": true,
+   "last_sync": "2026-11-29T22:45"
+  },
+  {
+   "at": "2026-11-29T23:30",
+   "battery_pct": 64,
+   "connected": true,
+   "last_sync": "2026-11-29T23:15"
+  }
+ ],
+ "default_now": "2026-11-29T14:30",
+ "scenarios": [
+  {
+   "id": "overnight_ring",
+   "label": "Early morning: ring has not synced",
+   "now": "2026-11-29T07:30"
+  },
+  {
+   "id": "late_morning_short_night",
+   "label": "Late morning: ring synced, short night",
+   "now": "2026-11-29T10:15"
+  },
+  {
+   "id": "afternoon_steps",
+   "label": "Afternoon: fewer steps than typical",
+   "now": "2026-11-29T14:30"
+  },
+  {
+   "id": "walk_finished",
+   "label": "Just after a logged walk",
+   "now": "2026-11-29T16:10"
+  },
+  {
+   "id": "dose_reminder",
+   "label": "Reminder time (if medication is set)",
+   "now": "2026-11-29T17:30"
+  },
+  {
+   "id": "sunday_recap",
+   "label": "Sunday evening recap",
+   "now": "2026-11-29T18:30"
+  }
+ ]
+}

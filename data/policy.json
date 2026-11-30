@@ -1,0 +1,159 @@
+{
+  "version": "0.1-proposed",
+  "note": "Every number in this file is a PROPOSED starting value. Tune with the simulation, then with pilot data.",
+  "wording": {
+    "baseline_term": "typical",
+    "note": "Placeholder. The terms 'usual' and 'worse' will be reworded. Confirm the final term; templates read it from here."
+  },
+  "terminology": {
+    "preferred": "regulated motor scores",
+    "avoid": [
+      "FDA vitals"
+    ]
+  },
+  "cadence": {
+    "sweep_minutes": 15,
+    "event_triggers": [
+      "ring_sync",
+      "reminder_due",
+      "activity_ended",
+      "user_reply",
+      "motor_scores_arrived"
+    ]
+  },
+  "data_availability": {
+    "ring_data_visible_until": "device.last_sync at the simulated time",
+    "user_logged_data_visible_until": "now",
+    "intra_hour_steps": "assume steps accrue evenly within the hour"
+  },
+  "graduation": {
+    "none": {
+      "description": "No baseline. Ring status, reminders the user set, setup prompts, descriptive messages only."
+    },
+    "provisional": {
+      "min_days_worn_and_synced": 7,
+      "min_nights_sleep": 5,
+      "wording": "softer ('so far this week')"
+    },
+    "full": {
+      "min_days_worn_and_synced": 14,
+      "min_nights_sleep": 10
+    },
+    "min_worn_hours_per_day": 12,
+    "baseline_window_days": 28,
+    "baseline_statistic": {
+      "centre": "median",
+      "range": "p10 to p90"
+    },
+    "per_metric": true
+  },
+  "contact_levels": {
+    "quiet_company": {
+      "max_essie_started_per_day": 0,
+      "operational_allowed": true,
+      "user_set_reminders_allowed": true,
+      "description": "Only what the user set, plus ring and charge prompts."
+    },
+    "gentle_rhythm": {
+      "max_essie_started_per_day": 2,
+      "operational_allowed": true,
+      "user_set_reminders_allowed": true,
+      "description": "One check-in at the chosen time and one nudge."
+    },
+    "more_guidance": {
+      "max_essie_started_per_day": 3,
+      "operational_allowed": true,
+      "user_set_reminders_allowed": true,
+      "description": "A little more guidance."
+    }
+  },
+  "family_limits": {
+    "A": {
+      "label": "Ring and device",
+      "counts_toward_cap": false,
+      "max_per_day": 1
+    },
+    "B": {
+      "label": "Routines the user set",
+      "counts_toward_cap": false,
+      "max_per_day": null
+    },
+    "C": {
+      "label": "Activity and meditation nudges",
+      "counts_toward_cap": true,
+      "max_per_day": 1
+    },
+    "D": {
+      "label": "Vitals awareness",
+      "counts_toward_cap": true,
+      "max_per_day": 1,
+      "max_per_week": 3
+    },
+    "E": {
+      "label": "Reflection and recap",
+      "counts_toward_cap": true,
+      "max_per_day": 2
+    },
+    "S": {
+      "label": "Setup prompts",
+      "counts_toward_cap": false,
+      "max_per_day": 1
+    }
+  },
+  "priority_order": [
+    "A",
+    "S",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "cooldowns": {
+    "same_rule_hours": 24,
+    "repeat_same_message_days": 3,
+    "pause_after_dismissals": {
+      "dismissals": 2,
+      "pause_days": 7
+    },
+    "offer_quieter_level_after_ignored_in_a_row": 3
+  },
+  "quiet_hours": {
+    "default_start": "21:30",
+    "default_end": "07:00",
+    "user_overridable": true,
+    "applies_to": [
+      "C",
+      "D",
+      "E",
+      "S"
+    ],
+    "does_not_apply_to": [
+      "B"
+    ]
+  },
+  "tracks": {
+    "production": {
+      "allowed_tags": [
+        "wellness",
+        "chart_only"
+      ]
+    },
+    "demo": {
+      "allowed_tags": [
+        "wellness",
+        "chart_only",
+        "needs_ruling",
+        "demo_only"
+      ]
+    }
+  },
+  "approvals": {
+    "required_before_run": true,
+    "approver_role": "Essara team",
+    "human_verification_scope": "TO CONFIRM: every message | a sample | new and changed rules only",
+    "prototype_default": "new and changed rules + sampled messages"
+  },
+  "guardrail_modes": {
+    "strict_wording_terms_block": true
+  }
+}

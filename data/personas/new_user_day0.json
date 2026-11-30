@@ -1,0 +1,62 @@
+{
+ "simulated": true,
+ "id": "new_user_day0",
+ "label": "New user, day 0: signed up, nothing connected",
+ "description": "Account, consents and preferences done. No ring paired. No data yet.",
+ "profile": {
+  "display_name": "New user",
+  "age": 55,
+  "weight_kg": 70,
+  "height_cm": 170,
+  "sex": "unspecified",
+  "region": "US",
+  "locale": "en-US",
+  "timezone": "America/New_York"
+ },
+ "account_created": "2026-11-02T08:30",
+ "consents": {
+  "terms": true,
+  "privacy": true,
+  "share_with_motion_scoring_partner": false,
+  "notifications_permission": true,
+  "bluetooth": false,
+  "microphone": true,
+  "health_record_authorised": false
+ },
+ "preferences": {
+  "contact_level": "gentle_rhythm",
+  "voice": true,
+  "check_in_time": "19:00",
+  "quiet_hours": {
+   "start": "21:30",
+   "end": "07:00"
+  }
+ },
+ "setup": {
+  "ring": {
+   "paired": false
+  },
+  "motion_scoring": {
+   "status": "not_linked"
+  },
+  "health_record": {
+   "connected": false,
+   "last_refresh": null
+  },
+  "vitals_page_opened": false,
+  "medication_declined": false
+ },
+ "medication": [],
+ "medication_added_on": null,
+ "health_record": null,
+ "history_days": [],
+ "device_timeline": [],
+ "default_now": "2026-11-02T09:00",
+ "scenarios": [
+  {
+   "id": "default",
+   "label": "New user, day 0: signed up, nothing connected",
+   "now": "2026-11-02T09:00"
+  }
+ ]
+}

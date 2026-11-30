@@ -1,0 +1,856 @@
+{
+  "version": "0.1-proposed",
+  "note": "Starter catalogue. Thresholds marked in 'proposed' are starting values to tune. 'tag' controls what may run in each track.",
+  "dsl": {
+    "leaf": {
+      "metric": "<name from docs/05>",
+      "op": "== | != | > | >= | < | <= | between",
+      "value": "number | boolean | string | [lo, hi] | {ref, mul?, add?}"
+    },
+    "combine": {
+      "all": "[...]",
+      "any": "[...]"
+    },
+    "tags": [
+      "wellness",
+      "chart_only",
+      "needs_ruling",
+      "demo_only"
+    ],
+    "graduation_levels": [
+      "none",
+      "provisional",
+      "full"
+    ]
+  },
+  "rules": [
+    {
+      "id": "S-01",
+      "version": 1,
+      "family": "S",
+      "kind": "setup_prompt",
+      "name": "Connect your ring",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [],
+        "setup": [
+          "account_created"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "ring_paired",
+            "op": "==",
+            "value": false
+          },
+          {
+            "metric": "hours_since_signup",
+            "op": ">=",
+            "value": 12
+          }
+        ]
+      },
+      "template": "Let's connect your ring so Essie can start learning your day. It takes a couple of minutes.",
+      "slots": {},
+      "never_say": [
+        "anything about health"
+      ],
+      "sources_shown": [
+        "Account"
+      ],
+      "stops_when": "ring_paired == true",
+      "cap": {
+        "max_total": 3,
+        "window": "first_7_days"
+      },
+      "proposed": [
+        "12 hours after signup",
+        "3 prompts in the first week"
+      ]
+    },
+    {
+      "id": "S-02",
+      "version": 1,
+      "family": "S",
+      "kind": "setup_prompt",
+      "name": "Wear it tonight",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "ring_paired",
+            "op": "==",
+            "value": true
+          },
+          {
+            "metric": "sleep_data_last_night",
+            "op": "==",
+            "value": false
+          },
+          {
+            "metric": "hour_of_day",
+            "op": "between",
+            "value": [
+              17,
+              22
+            ]
+          }
+        ]
+      },
+      "template": "Wear your ring tonight so we can show you how you slept.",
+      "slots": {},
+      "never_say": [
+        "anything about health"
+      ],
+      "sources_shown": [
+        "Ring status"
+      ],
+      "stops_when": "sleep_data_last_night == true",
+      "cap": {
+        "max_per_day": 1,
+        "max_total": 3
+      },
+      "proposed": [
+        "evening window 17:00 to 22:00",
+        "up to 3 prompts"
+      ]
+    },
+    {
+      "id": "S-04",
+      "version": 1,
+      "family": "S",
+      "kind": "setup_prompt",
+      "name": "Take a look at your vitals",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "first_sync_done",
+            "op": "==",
+            "value": true
+          },
+          {
+            "metric": "vitals_page_opened",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      "template": "Your first data is in. Want to take a look at your vitals?",
+      "slots": {},
+      "never_say": [
+        "what the numbers mean medically"
+      ],
+      "sources_shown": [
+        "Ring vitals"
+      ],
+      "stops_when": "vitals_page_opened == true",
+      "cap": {
+        "max_total": 1
+      },
+      "proposed": [
+        "1 prompt"
+      ]
+    },
+    {
+      "id": "S-05",
+      "version": 1,
+      "family": "S",
+      "kind": "setup_prompt",
+      "name": "Add your medication",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [],
+        "setup": [
+          "account_created"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "medication_count",
+            "op": "==",
+            "value": 0
+          },
+          {
+            "metric": "medication_declined",
+            "op": "==",
+            "value": false
+          },
+          {
+            "metric": "hours_since_signup",
+            "op": ">=",
+            "value": 48
+          }
+        ]
+      },
+      "template": "Add your medication to get reminders at your own times?",
+      "slots": {},
+      "never_say": [
+        "any comment on the medication itself"
+      ],
+      "sources_shown": [
+        "Account"
+      ],
+      "stops_when": "medication_count > 0 or medication_declined == true",
+      "cap": {
+        "max_total": 2
+      },
+      "proposed": [
+        "after 2 days",
+        "2 prompts"
+      ]
+    },
+    {
+      "id": "S-06",
+      "version": 1,
+      "family": "S",
+      "kind": "setup_prompt",
+      "name": "Try a first meditation",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "meditation_sessions_total",
+            "op": "==",
+            "value": 0
+          },
+          {
+            "metric": "days_since_signup",
+            "op": "<=",
+            "value": 7
+          }
+        ]
+      },
+      "template": "Want to try a short guided meditation? It also lets the ring show your stress reading before and after.",
+      "slots": {},
+      "never_say": [
+        "that meditation will improve symptoms"
+      ],
+      "sources_shown": [
+        "Account"
+      ],
+      "stops_when": "meditation_sessions_total >= 1",
+      "cap": {
+        "max_total": 2
+      },
+      "proposed": [
+        "first week",
+        "2 prompts"
+      ]
+    },
+    {
+      "id": "I-01",
+      "version": 1,
+      "family": "A",
+      "kind": "message",
+      "name": "Ring has not synced",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "any": [
+          {
+            "metric": "hours_since_last_sync",
+            "op": ">=",
+            "value": 6
+          },
+          {
+            "metric": "battery_pct",
+            "op": "<=",
+            "value": 15
+          }
+        ]
+      },
+      "template": "Your ring hasn't synced for {hours_since_last_sync} hours. Charge it and open the app?",
+      "slots": {
+        "hours_since_last_sync": {
+          "metric": "hours_since_last_sync",
+          "format": "int"
+        }
+      },
+      "never_say": [
+        "anything about health"
+      ],
+      "sources_shown": [
+        "Ring status",
+        "Battery"
+      ],
+      "stops_when": "hours_since_last_sync < 6 and battery_pct > 15",
+      "cap": {
+        "max_per_day": 1
+      },
+      "proposed": [
+        "6 hours without sync",
+        "battery at or below 15 %"
+      ]
+    },
+    {
+      "id": "I-02",
+      "version": 1,
+      "family": "C",
+      "kind": "message",
+      "name": "Sleep below the typical range, wind-down suggested",
+      "tag": "wellness",
+      "wording_review": true,
+      "requires": {
+        "graduation": "provisional",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "sleep_min_last_night",
+            "op": "<=",
+            "value": {
+              "ref": "baseline_sleep_min_median",
+              "add": -60
+            }
+          },
+          {
+            "metric": "hour_of_day",
+            "op": "between",
+            "value": [
+              7,
+              13
+            ]
+          }
+        ]
+      },
+      "template": "You slept {sleep_last_night}. Your {baseline_term} is about {baseline_sleep}. Want to try a short wind-down tonight?",
+      "slots": {
+        "sleep_last_night": {
+          "metric": "sleep_min_last_night",
+          "format": "h_m"
+        },
+        "baseline_sleep": {
+          "metric": "baseline_sleep_min_median",
+          "format": "h_m"
+        },
+        "baseline_term": {
+          "metric": "policy.wording.baseline_term",
+          "format": "text"
+        }
+      },
+      "never_say": [
+        "that poor sleep was caused by medication or symptoms",
+        "that the wind-down will improve symptoms"
+      ],
+      "sources_shown": [
+        "Ring sleep",
+        "28-day baseline"
+      ],
+      "stops_when": "next night recorded",
+      "cap": {
+        "max_per_day": 1
+      },
+      "proposed": [
+        "60 minutes below the median",
+        "morning window 07:00 to 13:00"
+      ]
+    },
+    {
+      "id": "I-03",
+      "version": 1,
+      "family": "C",
+      "kind": "message",
+      "name": "Steps behind the typical amount, short walk suggested",
+      "tag": "wellness",
+      "wording_review": true,
+      "requires": {
+        "graduation": "provisional",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "hour_of_day",
+            "op": "between",
+            "value": [
+              13,
+              17
+            ]
+          },
+          {
+            "metric": "steps_so_far_today",
+            "op": "<=",
+            "value": {
+              "ref": "baseline_steps_by_now_median",
+              "mul": 0.6
+            }
+          }
+        ]
+      },
+      "template": "Around now your {baseline_term} is about {baseline_steps_by_now} steps. Today you are at {steps_so_far}. A 10-minute walk?",
+      "slots": {
+        "baseline_steps_by_now": {
+          "metric": "baseline_steps_by_now_median",
+          "format": "int_round_10"
+        },
+        "steps_so_far": {
+          "metric": "steps_so_far_today",
+          "format": "int_round_10"
+        },
+        "baseline_term": {
+          "metric": "policy.wording.baseline_term",
+          "format": "text"
+        }
+      },
+      "never_say": [
+        "that walking will improve symptoms or any motor score"
+      ],
+      "sources_shown": [
+        "Ring steps",
+        "28-day baseline"
+      ],
+      "stops_when": "steps_so_far_today > 0.6 * baseline",
+      "cap": {
+        "max_per_day": 1
+      },
+      "proposed": [
+        "at or below 60 % of the median by this time",
+        "afternoon window 13:00 to 17:00"
+      ]
+    },
+    {
+      "id": "I-04",
+      "version": 1,
+      "family": "E",
+      "kind": "message",
+      "name": "Meditation done: stress before and after, described only",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "meditation_completed_minutes_ago",
+            "op": "between",
+            "value": [
+              0,
+              30
+            ]
+          }
+        ]
+      },
+      "template": "Your {minutes}-minute {session_type} session is done. Your stress reading went from {stress_before} to {stress_after} during the session.",
+      "slots": {
+        "minutes": {
+          "metric": "last_meditation.minutes",
+          "format": "int"
+        },
+        "session_type": {
+          "metric": "last_meditation.type",
+          "format": "text"
+        },
+        "stress_before": {
+          "metric": "last_meditation.stress_before",
+          "format": "int"
+        },
+        "stress_after": {
+          "metric": "last_meditation.stress_after",
+          "format": "int"
+        }
+      },
+      "never_say": [
+        "that meditation will improve symptoms",
+        "what the stress change means medically"
+      ],
+      "sources_shown": [
+        "Meditation log",
+        "Ring stress reading"
+      ],
+      "stops_when": "message sent",
+      "cap": {
+        "max_per_day": 1
+      },
+      "notes": "Whether regulators accept HRV and stress tracking is still open."
+    },
+    {
+      "id": "I-05",
+      "version": 1,
+      "family": "B",
+      "kind": "message",
+      "name": "Routine reminder at the user's set time",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [],
+        "setup": [
+          "medication_set"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "dose_due_now",
+            "op": "==",
+            "value": true
+          },
+          {
+            "metric": "dose_marked_taken",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      "template": "Time for your {dose_time} reminder. Mark it taken?",
+      "slots": {
+        "dose_time": {
+          "metric": "dose_due_time",
+          "format": "text"
+        }
+      },
+      "never_say": [
+        "any comment on the dose itself",
+        "any advice to change, skip or add a dose"
+      ],
+      "sources_shown": [
+        "Reminder you set"
+      ],
+      "stops_when": "dose marked taken",
+      "cap": {
+        "max_per_day": null
+      },
+      "notes": "A reminder the user set. It does not count toward the daily cap."
+    },
+    {
+      "id": "I-06",
+      "version": 1,
+      "family": "D",
+      "kind": "message",
+      "name": "A vital outside the typical range",
+      "tag": "wellness",
+      "wording_review": true,
+      "requires": {
+        "graduation": "provisional",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "resting_hr_today",
+            "op": ">",
+            "value": {
+              "ref": "baseline_resting_hr_p90"
+            }
+          },
+          {
+            "metric": "hour_of_day",
+            "op": "between",
+            "value": [
+              7,
+              20
+            ]
+          }
+        ]
+      },
+      "template": "Your resting heart rate is above your {baseline_term} range today ({resting_hr_today} bpm; range {hr_low} to {hr_high}). If you feel unwell, contact your care team.",
+      "slots": {
+        "resting_hr_today": {
+          "metric": "resting_hr_today",
+          "format": "int"
+        },
+        "hr_low": {
+          "metric": "baseline_resting_hr_p10",
+          "format": "int"
+        },
+        "hr_high": {
+          "metric": "baseline_resting_hr_p90",
+          "format": "int"
+        },
+        "baseline_term": {
+          "metric": "policy.wording.baseline_term",
+          "format": "text"
+        }
+      },
+      "never_say": [
+        "what it means medically",
+        "a cause",
+        "a diagnosis"
+      ],
+      "sources_shown": [
+        "Ring heart rate",
+        "28-day baseline"
+      ],
+      "stops_when": "within range again",
+      "cap": {
+        "max_per_day": 1
+      },
+      "notes": "Allowed in production. Wording to be reviewed: 'usual' and 'worse' will be reworded."
+    },
+    {
+      "id": "I-07",
+      "version": 1,
+      "family": "chart",
+      "kind": "chart",
+      "name": "Motor scores charted by hour, chart only",
+      "tag": "chart_only",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [
+          "motor_scores"
+        ],
+        "setup": [
+          "motion_scoring_matched"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "motion_scoring_matched",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "template": "See how each symptom changed hour by hour. Switch views above, or tap a bar for the exact number.",
+      "slots": {},
+      "never_say": [
+        "any interpretive sentence",
+        "any comparison",
+        "any link to dose, sleep or activity"
+      ],
+      "sources_shown": [
+        "Kinesia U scores"
+      ],
+      "stops_when": "n/a",
+      "cap": {
+        "max_per_day": null
+      },
+      "notes": "Decided: charts only, as in the design (hourly bars per symptom, a metric dropdown, tap a bar for the exact number, one instruction line). Never a trigger or a target for messages."
+    },
+    {
+      "id": "I-08",
+      "version": 1,
+      "family": "demo",
+      "kind": "message",
+      "name": "Slowness higher before a dose (pattern sentence)",
+      "tag": "demo_only",
+      "wording_review": false,
+      "requires": {
+        "graduation": "full",
+        "sources": [
+          "motor_scores",
+          "medication"
+        ],
+        "setup": [
+          "motion_scoring_matched",
+          "medication_set"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "slowness_high_before_dose_days_ratio",
+            "op": ">=",
+            "value": 0.5
+          }
+        ]
+      },
+      "template": "Slowness was higher in the hour before your {dose_time} dose on {days_flagged} of {days_total} days.",
+      "slots": {
+        "dose_time": {
+          "metric": "flagged_dose_time",
+          "format": "text"
+        },
+        "days_flagged": {
+          "metric": "flagged_days",
+          "format": "int"
+        },
+        "days_total": {
+          "metric": "window_days",
+          "format": "int"
+        }
+      },
+      "never_say": [
+        "n/a in demo"
+      ],
+      "sources_shown": [
+        "Kinesia U scores",
+        "Dose log"
+      ],
+      "stops_when": "n/a",
+      "cap": {
+        "max_per_day": 1
+      },
+      "notes": "DEMO TRACK ONLY. Describes a dose-timing pattern in motor scores. Must never run or be shown in the production track."
+    },
+    {
+      "id": "E-01",
+      "version": 1,
+      "family": "E",
+      "kind": "message",
+      "name": "How did the activity feel",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [],
+        "setup": [
+          "account_created"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "activity_ended_minutes_ago",
+            "op": "between",
+            "value": [
+              0,
+              30
+            ]
+          }
+        ]
+      },
+      "template": "How did your {activity_kind} feel?",
+      "slots": {
+        "activity_kind": {
+          "metric": "last_activity.kind",
+          "format": "text"
+        }
+      },
+      "never_say": [
+        "that the activity helped or will help symptoms"
+      ],
+      "sources_shown": [
+        "Activity log"
+      ],
+      "stops_when": "answered or 30 minutes passed",
+      "cap": {
+        "max_per_day": 2
+      }
+    },
+    {
+      "id": "E-02",
+      "version": 1,
+      "family": "E",
+      "kind": "message",
+      "name": "Weekly recap",
+      "tag": "wellness",
+      "wording_review": false,
+      "requires": {
+        "graduation": "none",
+        "sources": [
+          "ring"
+        ],
+        "setup": [
+          "ring_paired"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "metric": "weekday",
+            "op": "==",
+            "value": "Sunday"
+          },
+          {
+            "metric": "hour_of_day",
+            "op": "between",
+            "value": [
+              18,
+              20
+            ]
+          }
+        ]
+      },
+      "template": "This week: {walk_count} walks, {avg_sleep} average sleep, {meditation_minutes} minutes of meditation.",
+      "slots": {
+        "walk_count": {
+          "metric": "walk_count_7d",
+          "format": "int"
+        },
+        "avg_sleep": {
+          "metric": "avg_sleep_min_7d",
+          "format": "h_m"
+        },
+        "meditation_minutes": {
+          "metric": "meditation_min_7d",
+          "format": "int"
+        }
+      },
+      "never_say": [
+        "cause and effect between activities and symptoms",
+        "improved or worse"
+      ],
+      "sources_shown": [
+        "Activity log",
+        "Ring sleep",
+        "Meditation log"
+      ],
+      "stops_when": "message sent",
+      "cap": {
+        "max_per_week": 1
+      }
+    }
+  ]
+}

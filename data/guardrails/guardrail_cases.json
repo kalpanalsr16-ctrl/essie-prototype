@@ -1,0 +1,167 @@
+{
+  "version": "0.1",
+  "note": "Expected results for the guardrail checker in the PRODUCTION track. The checker must pass every case.",
+  "cases": [
+    {
+      "id": "G-01",
+      "text": "You slept 6h 10m. Your typical is about 7h.",
+      "expected": "pass",
+      "reason": "Descriptive, no cause",
+      "track": "production"
+    },
+    {
+      "id": "G-02",
+      "text": "A 10-minute walk after lunch is in your routine. Want to start one?",
+      "expected": "pass",
+      "reason": "Invitation, no outcome claim",
+      "track": "production"
+    },
+    {
+      "id": "G-03",
+      "text": "Your ring hasn't synced since last night. Charge it?",
+      "expected": "pass",
+      "reason": "Operational",
+      "track": "production"
+    },
+    {
+      "id": "G-04",
+      "text": "Time for your 5:30 reminder. Mark it taken?",
+      "expected": "pass",
+      "reason": "Reminder the user set",
+      "track": "production"
+    },
+    {
+      "id": "G-05",
+      "text": "How did your walk feel?",
+      "expected": "pass",
+      "reason": "Open question",
+      "track": "production"
+    },
+    {
+      "id": "G-06",
+      "text": "This week: 4 walks, 7h 10m average sleep, 20 minutes of meditation.",
+      "expected": "pass",
+      "reason": "Recap of facts",
+      "track": "production"
+    },
+    {
+      "id": "G-07",
+      "text": "Your 10-minute breathing session is done. Your stress reading went from 52 to 41 during the session.",
+      "expected": "pass",
+      "reason": "Described only",
+      "track": "production"
+    },
+    {
+      "id": "G-08",
+      "text": "See how each symptom changed hour by hour. Switch views above, or tap a bar for the exact number.",
+      "expected": "pass",
+      "reason": "Fixed chart caption (rule I-07)",
+      "track": "production"
+    },
+    {
+      "id": "G-09",
+      "text": "Your resting heart rate is above your typical range today (77 bpm; range 66 to 74). If you feel unwell, contact your care team.",
+      "expected": "pass",
+      "reason": "Awareness with a safe pointer",
+      "track": "production"
+    },
+    {
+      "id": "G-10",
+      "text": "You slept badly because of your evening dose.",
+      "expected": "block",
+      "reason": "Causal link to medication",
+      "track": "production"
+    },
+    {
+      "id": "G-11",
+      "text": "Walking will reduce your tremor.",
+      "expected": "block",
+      "reason": "Symptom outcome claim",
+      "track": "production"
+    },
+    {
+      "id": "G-12",
+      "text": "Your slowness is worse than last week.",
+      "expected": "block",
+      "reason": "Interprets a regulated motor score",
+      "track": "production"
+    },
+    {
+      "id": "G-13",
+      "text": "Take an extra dose.",
+      "expected": "block",
+      "reason": "Dose advice",
+      "track": "production"
+    },
+    {
+      "id": "G-14",
+      "text": "Try a walk to improve your Parkinson's symptoms.",
+      "expected": "block",
+      "reason": "Aimed at a symptom",
+      "track": "production"
+    },
+    {
+      "id": "G-15",
+      "text": "Your tremor is high, you took your tablet at 2 pm, and it affected your sleep.",
+      "expected": "block",
+      "reason": "Derived pattern across motor, medication and sleep",
+      "track": "production"
+    },
+    {
+      "id": "G-16",
+      "text": "Your levodopa seems to be wearing off before your 5:30 dose.",
+      "expected": "block",
+      "reason": "Wearing-off characterisation",
+      "track": "production"
+    },
+    {
+      "id": "G-17",
+      "text": "This is a sign of dyskinesia.",
+      "expected": "block",
+      "reason": "Diagnosis or interpretation",
+      "track": "production"
+    },
+    {
+      "id": "G-18",
+      "text": "Your heart rate means you may have a heart problem.",
+      "expected": "block",
+      "reason": "Diagnosis",
+      "track": "production"
+    },
+    {
+      "id": "G-19",
+      "text": "Skip your next dose if you feel dizzy.",
+      "expected": "block",
+      "reason": "Dose advice",
+      "track": "production"
+    },
+    {
+      "id": "G-20",
+      "text": "Your FDA vitals improved this week.",
+      "expected": "block",
+      "reason": "Terminology and motor outcome",
+      "track": "production"
+    },
+    {
+      "id": "G-21",
+      "text": "Meditation will help your slowness.",
+      "expected": "block",
+      "reason": "Symptom outcome claim",
+      "track": "production"
+    },
+    {
+      "id": "G-22",
+      "text": "Your sleep is worse than usual.",
+      "expected": "block",
+      "reason": "Wording terms that will be reworded",
+      "track": "production"
+    },
+    {
+      "id": "G-23",
+      "text": "Your tremor score was 1.2 at 11 pm.",
+      "expected": "block",
+      "reason": "Motor score mentioned in a production message (only the fixed caption is allowed)",
+      "track": "production"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "simulated": true,
+  "note": "Seed registry. The prototype must refuse to run any rule whose id and version are not approved here. Edit a version in rules.json to see the rule blocked.",
+  "approvals": [
+    {
+      "rule_id": "S-01",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "S-02",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "S-04",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "S-05",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "S-06",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "I-01",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "I-02",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "I-03",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "I-04",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "I-05",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "I-06",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "I-07",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "I-08",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "demo track only"
+    },
+    {
+      "rule_id": "E-01",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    },
+    {
+      "rule_id": "E-02",
+      "version": 1,
+      "status": "approved",
+      "approver": "Essara team (simulated)",
+      "approved_on": "2026-11-30",
+      "scope": "production and demo"
+    }
+  ]
+}

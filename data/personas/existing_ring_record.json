@@ -1,0 +1,3353 @@
+{
+ "simulated": true,
+ "id": "existing_ring_record",
+ "label": "Existing user: ring and health record",
+ "description": "Parkinson's but motion scoring not covered. Health record connected. Quiet-company contact level (no Essie-started nudges).",
+ "profile": {
+  "display_name": "Tom",
+  "age": 71,
+  "weight_kg": 85,
+  "height_cm": 180,
+  "sex": "male",
+  "region": "US",
+  "locale": "en-US",
+  "timezone": "America/New_York"
+ },
+ "account_created": "2026-11-02T08:10",
+ "consents": {
+  "terms": true,
+  "privacy": true,
+  "share_with_motion_scoring_partner": false,
+  "notifications_permission": true,
+  "bluetooth": true,
+  "microphone": true,
+  "health_record_authorised": true
+ },
+ "preferences": {
+  "contact_level": "quiet_company",
+  "voice": true,
+  "check_in_time": "19:00",
+  "quiet_hours": {
+   "start": "21:30",
+   "end": "07:00"
+  }
+ },
+ "setup": {
+  "ring": {
+   "paired": true,
+   "model": "Essara Ring (simulated)",
+   "firmware": "1.0.0-sim",
+   "paired_at": "2026-11-02T08:40"
+  },
+  "motion_scoring": {
+   "status": "not_covered"
+  },
+  "health_record": {
+   "connected": true,
+   "last_refresh": "2026-11-29T06:10"
+  },
+  "vitals_page_opened": true,
+  "medication_declined": false
+ },
+ "medication": [
+  {
+   "name": "Carbidopa-levodopa 25/100",
+   "release": "immediate",
+   "strength": "25/100 mg",
+   "form": "tablet",
+   "dose_times": [
+    "07:30",
+    "12:00",
+    "17:30"
+   ],
+   "source": "health_record_confirmed_by_user"
+  }
+ ],
+ "health_record": {
+  "simulated": true,
+  "source": "simulated hospital record (read-only)",
+  "conditions": [
+   {
+    "name": "Parkinson's disease",
+    "since": "2019"
+   }
+  ],
+  "prescriptions": [
+   {
+    "name": "Carbidopa-levodopa 25/100",
+    "dose_times": [
+     "07:30",
+     "12:00",
+     "17:30"
+    ],
+    "schedule_changed_on": "2026-11-12"
+   }
+  ],
+  "allergies": [
+   "penicillin"
+  ],
+  "lab_results": [
+   {
+    "name": "HbA1c",
+    "value": "5.6 %",
+    "date": "2026-09-14"
+   }
+  ],
+  "clinic_vitals": {
+   "blood_pressure": "128/78",
+   "weight_kg": 85,
+   "measured": "2026-10-20"
+  },
+  "visits": [
+   {
+    "date": "2026-10-20",
+    "type": "neurology review",
+    "summary": "Routine review"
+   }
+  ],
+  "care_plan": [
+   "20-minute walk daily",
+   "Breathing practice before bed"
+  ],
+  "last_refresh": "2026-11-29T06:10"
+ },
+ "history_days": [
+  {
+   "day": 1,
+   "date": "2026-11-02",
+   "weekday": "Monday",
+   "ring_worn_hours": 20.2,
+   "sleep": {
+    "in_bed_min": 487,
+    "sleep_min": 449,
+    "quality_pct": 67,
+    "bedtime": "22:56",
+    "wake": "07:03"
+   },
+   "vitals": {
+    "resting_hr": 74,
+    "hrv_ms": 32,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    280,
+    375,
+    395,
+    526,
+    406,
+    530,
+    523,
+    593,
+    405,
+    445,
+    431,
+    510,
+    238,
+    162,
+    50,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1841,
+    "distance_km": 4.4,
+    "vo2max": 28.6,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:41",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:47",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "19:24",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:46"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:08"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:36"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 2,
+   "date": "2026-11-03",
+   "weekday": "Tuesday",
+   "ring_worn_hours": 17.6,
+   "sleep": {
+    "in_bed_min": 417,
+    "sleep_min": 375,
+    "quality_pct": 78,
+    "bedtime": "22:17",
+    "wake": "05:14"
+   },
+   "vitals": {
+    "resting_hr": 70,
+    "hrv_ms": 33,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    152,
+    242,
+    253,
+    382,
+    252,
+    1611,
+    304,
+    251,
+    313,
+    443,
+    393,
+    285,
+    224,
+    131,
+    35,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1814,
+    "distance_km": 3.95,
+    "vo2max": 29.0,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 12,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:11",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "13:12",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "19:29",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:42"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:02"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:42"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 3,
+   "date": "2026-11-04",
+   "weekday": "Wednesday",
+   "ring_worn_hours": 17.2,
+   "sleep": {
+    "in_bed_min": 502,
+    "sleep_min": 453,
+    "quality_pct": 80,
+    "bedtime": "23:02",
+    "wake": "07:24"
+   },
+   "vitals": {
+    "resting_hr": 70,
+    "hrv_ms": 29,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    187,
+    395,
+    364,
+    336,
+    412,
+    449,
+    309,
+    372,
+    427,
+    496,
+    1463,
+    394,
+    284,
+    170,
+    52,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1852,
+    "distance_km": 4.58,
+    "vo2max": 29.3,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 10,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:46",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:53",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "18:44",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": null
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:14"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:43"
+    }
+   ],
+   "mood": {
+    "mood": "okay",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 4,
+   "date": "2026-11-05",
+   "weekday": "Thursday",
+   "ring_worn_hours": 15.9,
+   "sleep": {
+    "in_bed_min": 450,
+    "sleep_min": 403,
+    "quality_pct": 78,
+    "bedtime": "21:55",
+    "wake": "05:25"
+   },
+   "vitals": {
+    "resting_hr": 73,
+    "hrv_ms": 30,
+    "spo2_pct": 98,
+    "temp_delta_c": 0.3
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    252,
+    461,
+    551,
+    510,
+    395,
+    665,
+    498,
+    403,
+    513,
+    606,
+    458,
+    345,
+    332,
+    197,
+    64,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1858,
+    "distance_km": 4.69,
+    "vo2max": 29.2,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:41",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:55",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "18:47",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:45"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:13"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:48"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 5,
+   "date": "2026-11-06",
+   "weekday": "Friday",
+   "ring_worn_hours": 18.9,
+   "sleep": {
+    "in_bed_min": 554,
+    "sleep_min": 504,
+    "quality_pct": 82,
+    "bedtime": "23:02",
+    "wake": "08:16"
+   },
+   "vitals": {
+    "resting_hr": 68,
+    "hrv_ms": 37,
+    "spo2_pct": 98,
+    "temp_delta_c": 0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    112,
+    243,
+    268,
+    312,
+    305,
+    315,
+    202,
+    237,
+    321,
+    254,
+    2746,
+    221,
+    191,
+    97,
+    29,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1840,
+    "distance_km": 4.39,
+    "vo2max": 28.7,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 25,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:01",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:38",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "18:30",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:46"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:14"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:38"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 6,
+   "date": "2026-11-07",
+   "weekday": "Saturday",
+   "ring_worn_hours": 16.8,
+   "sleep": {
+    "in_bed_min": 450,
+    "sleep_min": 410,
+    "quality_pct": 74,
+    "bedtime": "21:35",
+    "wake": "05:05"
+   },
+   "vitals": {
+    "resting_hr": 71,
+    "hrv_ms": 31,
+    "spo2_pct": 99,
+    "temp_delta_c": 0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    204,
+    282,
+    296,
+    269,
+    293,
+    451,
+    316,
+    258,
+    256,
+    369,
+    1842,
+    273,
+    159,
+    111,
+    50,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1821,
+    "distance_km": 4.07,
+    "vo2max": 29.2,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 15,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:09",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:10",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:48",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:47"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:09"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:38"
+    }
+   ],
+   "mood": {
+    "mood": "okay",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 7,
+   "date": "2026-11-08",
+   "weekday": "Sunday",
+   "ring_worn_hours": 18.1,
+   "sleep": {
+    "in_bed_min": 518,
+    "sleep_min": 469,
+    "quality_pct": 66,
+    "bedtime": "22:53",
+    "wake": "07:31"
+   },
+   "vitals": {
+    "resting_hr": 74,
+    "hrv_ms": 37,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    133,
+    205,
+    221,
+    284,
+    196,
+    295,
+    214,
+    286,
+    216,
+    361,
+    2804,
+    273,
+    194,
+    94,
+    26,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1838,
+    "distance_km": 4.35,
+    "vo2max": 29.2,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 25,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:13",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "12:06",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "19:23",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:43"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:04"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:42"
+    }
+   ],
+   "mood": {
+    "mood": "okay",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 8,
+   "date": "2026-11-09",
+   "weekday": "Monday",
+   "ring_worn_hours": 17.5,
+   "sleep": {
+    "in_bed_min": 446,
+    "sleep_min": 397,
+    "quality_pct": 79,
+    "bedtime": "23:23",
+    "wake": "06:49"
+   },
+   "vitals": {
+    "resting_hr": 72,
+    "hrv_ms": 36,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    294,
+    394,
+    424,
+    615,
+    523,
+    1647,
+    544,
+    516,
+    450,
+    564,
+    467,
+    454,
+    299,
+    176,
+    70,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1912,
+    "distance_km": 5.58,
+    "vo2max": 29.6,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 12,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:32",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:26",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "18:26",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:44"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": null
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:39"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 9,
+   "date": "2026-11-10",
+   "weekday": "Tuesday",
+   "ring_worn_hours": 17.6,
+   "sleep": {
+    "in_bed_min": 417,
+    "sleep_min": 366,
+    "quality_pct": 75,
+    "bedtime": "23:11",
+    "wake": "06:08"
+   },
+   "vitals": {
+    "resting_hr": 71,
+    "hrv_ms": 31,
+    "spo2_pct": 95,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    93,
+    183,
+    164,
+    131,
+    202,
+    208,
+    135,
+    177,
+    205,
+    230,
+    2210,
+    136,
+    112,
+    67,
+    26,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1770,
+    "distance_km": 3.21,
+    "vo2max": 29.4,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 20,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:17",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:48",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:53",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:35"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:05"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:38"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 10,
+   "date": "2026-11-11",
+   "weekday": "Wednesday",
+   "ring_worn_hours": 16.5,
+   "sleep": {
+    "in_bed_min": 547,
+    "sleep_min": 508,
+    "quality_pct": 90,
+    "bedtime": "22:18",
+    "wake": "07:25"
+   },
+   "vitals": {
+    "resting_hr": 71,
+    "hrv_ms": 31,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    108,
+    185,
+    282,
+    288,
+    259,
+    1533,
+    200,
+    337,
+    243,
+    253,
+    260,
+    220,
+    157,
+    80,
+    35,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1777,
+    "distance_km": 3.33,
+    "vo2max": 29.2,
+    "mindfulness_min": 10
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 10,
+     "type": "body scan",
+     "stress_before": 45,
+     "stress_after": 38
+    }
+   ],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 12,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:05",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:58",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "19:05",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:38"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:17"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:43"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 11,
+   "date": "2026-11-12",
+   "weekday": "Thursday",
+   "ring_worn_hours": 15.6,
+   "sleep": {
+    "in_bed_min": 488,
+    "sleep_min": 436,
+    "quality_pct": 76,
+    "bedtime": "21:47",
+    "wake": "05:55"
+   },
+   "vitals": {
+    "resting_hr": 72,
+    "hrv_ms": 34,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    206,
+    452,
+    372,
+    444,
+    405,
+    521,
+    366,
+    342,
+    357,
+    581,
+    1405,
+    299,
+    319,
+    164,
+    65,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1860,
+    "distance_km": 4.72,
+    "vo2max": 28.8,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 10,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "08:01",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "13:07",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "18:13",
+     "kind": "dinner",
+     "composition": "vegetable curry"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:40"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:04"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:46"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 12,
+   "date": "2026-11-13",
+   "weekday": "Friday",
+   "ring_worn_hours": 17.6,
+   "sleep": {
+    "in_bed_min": 504,
+    "sleep_min": 454,
+    "quality_pct": 78,
+    "bedtime": "22:36",
+    "wake": "07:00"
+   },
+   "vitals": {
+    "resting_hr": 75,
+    "hrv_ms": 34,
+    "spo2_pct": 98,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    217,
+    355,
+    447,
+    463,
+    432,
+    408,
+    465,
+    388,
+    383,
+    439,
+    560,
+    314,
+    301,
+    177,
+    49,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1820,
+    "distance_km": 4.05,
+    "vo2max": 28.6,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:23",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "13:07",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "18:44",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:37"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:12"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:38"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 13,
+   "date": "2026-11-14",
+   "weekday": "Saturday",
+   "ring_worn_hours": 18.5,
+   "sleep": {
+    "in_bed_min": 465,
+    "sleep_min": 414,
+    "quality_pct": 88,
+    "bedtime": "22:28",
+    "wake": "06:13"
+   },
+   "vitals": {
+    "resting_hr": 76,
+    "hrv_ms": 33,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    134,
+    246,
+    346,
+    324,
+    300,
+    1850,
+    308,
+    309,
+    249,
+    392,
+    225,
+    209,
+    154,
+    103,
+    38,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1810,
+    "distance_km": 3.89,
+    "vo2max": 29.1,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 15,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:30",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:49",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "18:38",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:32"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": null
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:40"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 14,
+   "date": "2026-11-15",
+   "weekday": "Sunday",
+   "ring_worn_hours": 18.6,
+   "sleep": {
+    "in_bed_min": 474,
+    "sleep_min": 426,
+    "quality_pct": 74,
+    "bedtime": "22:47",
+    "wake": "06:41"
+   },
+   "vitals": {
+    "resting_hr": 71,
+    "hrv_ms": 25,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    158,
+    278,
+    354,
+    250,
+    239,
+    263,
+    301,
+    363,
+    352,
+    377,
+    1431,
+    233,
+    160,
+    119,
+    46,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1799,
+    "distance_km": 3.69,
+    "vo2max": 29.1,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 12,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:24",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "12:38",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "18:38",
+     "kind": "dinner",
+     "composition": "vegetable curry"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:46"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:17"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:30"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 15,
+   "date": "2026-11-16",
+   "weekday": "Monday",
+   "ring_worn_hours": 15.8,
+   "sleep": {
+    "in_bed_min": 474,
+    "sleep_min": 420,
+    "quality_pct": 75,
+    "bedtime": "22:48",
+    "wake": "06:42"
+   },
+   "vitals": {
+    "resting_hr": 73,
+    "hrv_ms": 33,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    128,
+    359,
+    357,
+    305,
+    314,
+    2365,
+    227,
+    391,
+    297,
+    288,
+    302,
+    353,
+    164,
+    150,
+    46,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1849,
+    "distance_km": 4.53,
+    "vo2max": 29.0,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 20,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:12",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:20",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "19:22",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:38"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:16"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:47"
+    }
+   ],
+   "mood": {
+    "mood": "okay",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 16,
+   "date": "2026-11-17",
+   "weekday": "Tuesday",
+   "ring_worn_hours": 15.1,
+   "sleep": {
+    "in_bed_min": 479,
+    "sleep_min": 434,
+    "quality_pct": 76,
+    "bedtime": "22:18",
+    "wake": "06:17"
+   },
+   "vitals": {
+    "resting_hr": 70,
+    "hrv_ms": 32,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.3
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    129,
+    220,
+    221,
+    207,
+    260,
+    250,
+    188,
+    268,
+    289,
+    316,
+    2694,
+    237,
+    152,
+    70,
+    34,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1826,
+    "distance_km": 4.15,
+    "vo2max": 28.8,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 12,
+     "type": "guided calm",
+     "stress_before": 56,
+     "stress_after": 52
+    }
+   ],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 25,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:29",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:09",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "19:02",
+     "kind": "dinner",
+     "composition": "vegetable curry"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:31"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:17"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:38"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 17,
+   "date": "2026-11-18",
+   "weekday": "Wednesday",
+   "ring_worn_hours": 19.1,
+   "sleep": {
+    "in_bed_min": 478,
+    "sleep_min": 437,
+    "quality_pct": 79,
+    "bedtime": "21:50",
+    "wake": "05:48"
+   },
+   "vitals": {
+    "resting_hr": 71,
+    "hrv_ms": 36,
+    "spo2_pct": 98,
+    "temp_delta_c": 0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    279,
+    349,
+    383,
+    484,
+    351,
+    522,
+    306,
+    446,
+    512,
+    573,
+    551,
+    444,
+    251,
+    161,
+    68,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1833,
+    "distance_km": 4.26,
+    "vo2max": 29.2,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:10",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:43",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:12",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:48"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:12"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:45"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 18,
+   "date": "2026-11-19",
+   "weekday": "Thursday",
+   "ring_worn_hours": 21.5,
+   "sleep": {
+    "in_bed_min": 533,
+    "sleep_min": 496,
+    "quality_pct": 76,
+    "bedtime": "22:14",
+    "wake": "07:07"
+   },
+   "vitals": {
+    "resting_hr": 73,
+    "hrv_ms": 35,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    235,
+    400,
+    466,
+    375,
+    476,
+    381,
+    361,
+    290,
+    477,
+    469,
+    296,
+    412,
+    255,
+    136,
+    48,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1805,
+    "distance_km": 3.81,
+    "vo2max": 28.8,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:12",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "13:09",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "19:26",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:44"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:17"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:32"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 19,
+   "date": "2026-11-20",
+   "weekday": "Friday",
+   "ring_worn_hours": 17.2,
+   "sleep": {
+    "in_bed_min": 447,
+    "sleep_min": 411,
+    "quality_pct": 74,
+    "bedtime": "22:51",
+    "wake": "06:18"
+   },
+   "vitals": {
+    "resting_hr": 75,
+    "hrv_ms": 31,
+    "spo2_pct": 96,
+    "temp_delta_c": -0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    185,
+    271,
+    325,
+    398,
+    370,
+    2811,
+    254,
+    404,
+    359,
+    312,
+    331,
+    275,
+    221,
+    149,
+    48,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1879,
+    "distance_km": 5.03,
+    "vo2max": 29.2,
+    "mindfulness_min": 12
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 12,
+     "type": "guided calm",
+     "stress_before": 49,
+     "stress_after": 41
+    }
+   ],
+   "activities": [
+    {
+     "start": "12:30",
+     "minutes": 25,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:57",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:35",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "19:23",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:38"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:04"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:42"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 20,
+   "date": "2026-11-21",
+   "weekday": "Saturday",
+   "ring_worn_hours": 16.8,
+   "sleep": {
+    "in_bed_min": 435,
+    "sleep_min": 391,
+    "quality_pct": 89,
+    "bedtime": "21:56",
+    "wake": "05:11"
+   },
+   "vitals": {
+    "resting_hr": 71,
+    "hrv_ms": 30,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    234,
+    379,
+    388,
+    345,
+    362,
+    510,
+    384,
+    340,
+    479,
+    387,
+    358,
+    454,
+    261,
+    156,
+    58,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1806,
+    "distance_km": 3.82,
+    "vo2max": 29.0,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "08:00",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "13:15",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "19:10",
+     "kind": "dinner",
+     "composition": "bean stew"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:43"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:09"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:31"
+    }
+   ],
+   "mood": {
+    "mood": "okay",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 21,
+   "date": "2026-11-22",
+   "weekday": "Sunday",
+   "ring_worn_hours": 16.1,
+   "sleep": {
+    "in_bed_min": 437,
+    "sleep_min": 388,
+    "quality_pct": 79,
+    "bedtime": "22:16",
+    "wake": "05:33"
+   },
+   "vitals": {
+    "resting_hr": 73,
+    "hrv_ms": 28,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    114,
+    225,
+    215,
+    261,
+    282,
+    246,
+    256,
+    193,
+    226,
+    292,
+    2701,
+    216,
+    155,
+    84,
+    34,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1825,
+    "distance_km": 4.12,
+    "vo2max": 28.8,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 25,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:44",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:10",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:23",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:30"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:07"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:36"
+    }
+   ],
+   "mood": {
+    "mood": "okay",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 22,
+   "date": "2026-11-23",
+   "weekday": "Monday",
+   "ring_worn_hours": 18.1,
+   "sleep": {
+    "in_bed_min": 478,
+    "sleep_min": 428,
+    "quality_pct": 74,
+    "bedtime": "22:18",
+    "wake": "06:16"
+   },
+   "vitals": {
+    "resting_hr": 71,
+    "hrv_ms": 34,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    94,
+    206,
+    189,
+    170,
+    192,
+    240,
+    202,
+    197,
+    246,
+    249,
+    2731,
+    206,
+    149,
+    62,
+    26,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1809,
+    "distance_km": 3.87,
+    "vo2max": 29.2,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [
+    {
+     "start": "17:00",
+     "minutes": 25,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:37",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:47",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "18:13",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:41"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:08"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:43"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 23,
+   "date": "2026-11-24",
+   "weekday": "Tuesday",
+   "ring_worn_hours": 15.9,
+   "sleep": {
+    "in_bed_min": 433,
+    "sleep_min": 388,
+    "quality_pct": 65,
+    "bedtime": "22:55",
+    "wake": "06:08"
+   },
+   "vitals": {
+    "resting_hr": 73,
+    "hrv_ms": 32,
+    "spo2_pct": 96,
+    "temp_delta_c": -0.2
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    166,
+    401,
+    363,
+    350,
+    307,
+    526,
+    342,
+    391,
+    462,
+    338,
+    341,
+    262,
+    236,
+    109,
+    58,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1786,
+    "distance_km": 3.49,
+    "vo2max": 28.9,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:46",
+     "kind": "breakfast",
+     "composition": "porridge"
+    },
+    {
+     "time": "13:09",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:18",
+     "kind": "dinner",
+     "composition": "pasta and salad"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:31"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:00"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:43"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 2
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 24,
+   "date": "2026-11-25",
+   "weekday": "Wednesday",
+   "ring_worn_hours": 18.2,
+   "sleep": {
+    "in_bed_min": 455,
+    "sleep_min": 406,
+    "quality_pct": 66,
+    "bedtime": "21:52",
+    "wake": "05:27"
+   },
+   "vitals": {
+    "resting_hr": 73,
+    "hrv_ms": 36,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    195,
+    324,
+    440,
+    415,
+    430,
+    501,
+    365,
+    381,
+    491,
+    529,
+    483,
+    399,
+    227,
+    172,
+    45,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1820,
+    "distance_km": 4.05,
+    "vo2max": 29.2,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:50",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "13:00",
+     "kind": "lunch",
+     "composition": "lentil soup and bread"
+    },
+    {
+     "time": "18:35",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:43"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:10"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:48"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 25,
+   "date": "2026-11-26",
+   "weekday": "Thursday",
+   "ring_worn_hours": 20.1,
+   "sleep": {
+    "in_bed_min": 490,
+    "sleep_min": 451,
+    "quality_pct": 78,
+    "bedtime": "22:18",
+    "wake": "06:28"
+   },
+   "vitals": {
+    "resting_hr": 74,
+    "hrv_ms": 30,
+    "spo2_pct": 98,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    243,
+    311,
+    436,
+    409,
+    459,
+    429,
+    403,
+    444,
+    460,
+    531,
+    400,
+    334,
+    214,
+    175,
+    64,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1816,
+    "distance_km": 3.98,
+    "vo2max": 29.0,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "08:15",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:41",
+     "kind": "lunch",
+     "composition": "vegetable pasta"
+    },
+    {
+     "time": "18:17",
+     "kind": "dinner",
+     "composition": "chicken and vegetables"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:42"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:04"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:33"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 4
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 26,
+   "date": "2026-11-27",
+   "weekday": "Friday",
+   "ring_worn_hours": 17.4,
+   "sleep": {
+    "in_bed_min": 496,
+    "sleep_min": 447,
+    "quality_pct": 60,
+    "bedtime": "22:34",
+    "wake": "06:50"
+   },
+   "vitals": {
+    "resting_hr": 72,
+    "hrv_ms": 36,
+    "spo2_pct": 96,
+    "temp_delta_c": 0.0
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    193,
+    300,
+    374,
+    416,
+    456,
+    380,
+    312,
+    481,
+    494,
+    521,
+    479,
+    365,
+    330,
+    135,
+    63,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1815,
+    "distance_km": 3.97,
+    "vo2max": 28.5,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "08:13",
+     "kind": "breakfast",
+     "composition": "toast and egg"
+    },
+    {
+     "time": "12:44",
+     "kind": "lunch",
+     "composition": "fish and potatoes"
+    },
+    {
+     "time": "18:38",
+     "kind": "dinner",
+     "composition": "vegetable curry"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:42"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:00"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:32"
+    }
+   ],
+   "mood": {
+    "mood": "okay",
+    "energy": 3
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 27,
+   "date": "2026-11-28",
+   "weekday": "Saturday",
+   "ring_worn_hours": 18.3,
+   "sleep": {
+    "in_bed_min": 423,
+    "sleep_min": 370,
+    "quality_pct": 76,
+    "bedtime": "23:36",
+    "wake": "06:39"
+   },
+   "vitals": {
+    "resting_hr": 70,
+    "hrv_ms": 33,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    238,
+    273,
+    426,
+    403,
+    398,
+    339,
+    274,
+    435,
+    415,
+    449,
+    403,
+    261,
+    253,
+    183,
+    52,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1793,
+    "distance_km": 3.6,
+    "vo2max": 29.3,
+    "mindfulness_min": 0
+   },
+   "meditation": [],
+   "activities": [],
+   "meals": [
+    {
+     "time": "07:39",
+     "kind": "breakfast",
+     "composition": "yoghurt and nuts"
+    },
+    {
+     "time": "12:27",
+     "kind": "lunch",
+     "composition": "chicken and rice"
+    },
+    {
+     "time": "19:15",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:47"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:07"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:32"
+    }
+   ],
+   "mood": {
+    "mood": "good",
+    "energy": 5
+   },
+   "motor_scores": null
+  },
+  {
+   "day": 28,
+   "date": "2026-11-29",
+   "weekday": "Sunday",
+   "ring_worn_hours": 14.5,
+   "sleep": {
+    "in_bed_min": 396,
+    "sleep_min": 351,
+    "quality_pct": 58,
+    "bedtime": "23:49",
+    "wake": "06:25"
+   },
+   "vitals": {
+    "resting_hr": 80,
+    "hrv_ms": 29,
+    "spo2_pct": 97,
+    "temp_delta_c": -0.1
+   },
+   "steps_by_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    68,
+    102,
+    172,
+    168,
+    150,
+    737,
+    140,
+    150,
+    328,
+    397,
+    331,
+    293,
+    206,
+    126,
+    31,
+    0,
+    0
+   ],
+   "derived": {
+    "calories": 1806,
+    "distance_km": 3.82,
+    "vo2max": 28.9,
+    "mindfulness_min": 10
+   },
+   "meditation": [
+    {
+     "start": "07:40",
+     "minutes": 10,
+     "type": "breathing",
+     "stress_before": 52,
+     "stress_after": 41
+    }
+   ],
+   "activities": [
+    {
+     "start": "15:40",
+     "minutes": 15,
+     "kind": "walk"
+    }
+   ],
+   "meals": [
+    {
+     "time": "07:49",
+     "kind": "breakfast",
+     "composition": "oats and fruit"
+    },
+    {
+     "time": "12:55",
+     "kind": "lunch",
+     "composition": "egg salad sandwich"
+    },
+    {
+     "time": "18:40",
+     "kind": "dinner",
+     "composition": "grilled fish and greens"
+    }
+   ],
+   "medication_log": [
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "07:30",
+     "taken": "07:34"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "12:00",
+     "taken": "12:12"
+    },
+    {
+     "name": "Carbidopa-levodopa 25/100",
+     "scheduled": "17:30",
+     "taken": "17:48"
+    }
+   ],
+   "mood": {
+    "mood": "low",
+    "energy": 5
+   },
+   "motor_scores": null
+  }
+ ],
+ "device_timeline": [
+  {
+   "at": "2026-11-28T07:00",
+   "battery_pct": 100,
+   "connected": true,
+   "last_sync": "2026-11-28T06:45"
+  },
+  {
+   "at": "2026-11-28T07:30",
+   "battery_pct": 98,
+   "connected": true,
+   "last_sync": "2026-11-28T07:15"
+  },
+  {
+   "at": "2026-11-28T08:00",
+   "battery_pct": 97,
+   "connected": true,
+   "last_sync": "2026-11-28T07:45"
+  },
+  {
+   "at": "2026-11-28T08:30",
+   "battery_pct": 95,
+   "connected": true,
+   "last_sync": "2026-11-28T08:15"
+  },
+  {
+   "at": "2026-11-28T09:00",
+   "battery_pct": 93,
+   "connected": true,
+   "last_sync": "2026-11-28T08:45"
+  },
+  {
+   "at": "2026-11-28T09:30",
+   "battery_pct": 92,
+   "connected": true,
+   "last_sync": "2026-11-28T09:15"
+  },
+  {
+   "at": "2026-11-28T10:00",
+   "battery_pct": 90,
+   "connected": true,
+   "last_sync": "2026-11-28T09:45"
+  },
+  {
+   "at": "2026-11-28T10:30",
+   "battery_pct": 88,
+   "connected": true,
+   "last_sync": "2026-11-28T10:15"
+  },
+  {
+   "at": "2026-11-28T11:00",
+   "battery_pct": 87,
+   "connected": true,
+   "last_sync": "2026-11-28T10:45"
+  },
+  {
+   "at": "2026-11-28T11:30",
+   "battery_pct": 85,
+   "connected": true,
+   "last_sync": "2026-11-28T11:15"
+  },
+  {
+   "at": "2026-11-28T12:00",
+   "battery_pct": 84,
+   "connected": true,
+   "last_sync": "2026-11-28T11:45"
+  },
+  {
+   "at": "2026-11-28T12:30",
+   "battery_pct": 82,
+   "connected": true,
+   "last_sync": "2026-11-28T12:15"
+  },
+  {
+   "at": "2026-11-28T13:00",
+   "battery_pct": 80,
+   "connected": true,
+   "last_sync": "2026-11-28T12:45"
+  },
+  {
+   "at": "2026-11-28T13:30",
+   "battery_pct": 79,
+   "connected": true,
+   "last_sync": "2026-11-28T13:15"
+  },
+  {
+   "at": "2026-11-28T14:00",
+   "battery_pct": 77,
+   "connected": true,
+   "last_sync": "2026-11-28T13:45"
+  },
+  {
+   "at": "2026-11-28T14:30",
+   "battery_pct": 75,
+   "connected": true,
+   "last_sync": "2026-11-28T14:15"
+  },
+  {
+   "at": "2026-11-28T15:00",
+   "battery_pct": 74,
+   "connected": true,
+   "last_sync": "2026-11-28T14:45"
+  },
+  {
+   "at": "2026-11-28T15:30",
+   "battery_pct": 72,
+   "connected": true,
+   "last_sync": "2026-11-28T15:15"
+  },
+  {
+   "at": "2026-11-28T16:00",
+   "battery_pct": 70,
+   "connected": true,
+   "last_sync": "2026-11-28T15:45"
+  },
+  {
+   "at": "2026-11-28T16:30",
+   "battery_pct": 69,
+   "connected": true,
+   "last_sync": "2026-11-28T16:15"
+  },
+  {
+   "at": "2026-11-28T17:00",
+   "battery_pct": 67,
+   "connected": true,
+   "last_sync": "2026-11-28T16:45"
+  },
+  {
+   "at": "2026-11-28T17:30",
+   "battery_pct": 65,
+   "connected": true,
+   "last_sync": "2026-11-28T17:15"
+  },
+  {
+   "at": "2026-11-28T18:00",
+   "battery_pct": 64,
+   "connected": true,
+   "last_sync": "2026-11-28T17:45"
+  },
+  {
+   "at": "2026-11-28T18:30",
+   "battery_pct": 62,
+   "connected": true,
+   "last_sync": "2026-11-28T18:15"
+  },
+  {
+   "at": "2026-11-28T19:00",
+   "battery_pct": 60,
+   "connected": true,
+   "last_sync": "2026-11-28T18:45"
+  },
+  {
+   "at": "2026-11-28T19:30",
+   "battery_pct": 59,
+   "connected": true,
+   "last_sync": "2026-11-28T19:15"
+  },
+  {
+   "at": "2026-11-28T20:00",
+   "battery_pct": 57,
+   "connected": true,
+   "last_sync": "2026-11-28T19:45"
+  },
+  {
+   "at": "2026-11-28T20:30",
+   "battery_pct": 55,
+   "connected": true,
+   "last_sync": "2026-11-28T20:15"
+  },
+  {
+   "at": "2026-11-28T21:00",
+   "battery_pct": 54,
+   "connected": true,
+   "last_sync": "2026-11-28T20:45"
+  },
+  {
+   "at": "2026-11-28T21:30",
+   "battery_pct": 52,
+   "connected": true,
+   "last_sync": "2026-11-28T21:15"
+  },
+  {
+   "at": "2026-11-28T22:00",
+   "battery_pct": 50,
+   "connected": true,
+   "last_sync": "2026-11-28T21:45"
+  },
+  {
+   "at": "2026-11-28T22:30",
+   "battery_pct": 49,
+   "connected": true,
+   "last_sync": "2026-11-28T22:15"
+  },
+  {
+   "at": "2026-11-28T23:00",
+   "battery_pct": 47,
+   "connected": true,
+   "last_sync": "2026-11-28T22:45"
+  },
+  {
+   "at": "2026-11-28T23:30",
+   "battery_pct": 46,
+   "connected": true,
+   "last_sync": "2026-11-28T23:15"
+  },
+  {
+   "at": "2026-11-29T00:00",
+   "battery_pct": 44,
+   "connected": true,
+   "last_sync": "2026-11-28T23:45"
+  },
+  {
+   "at": "2026-11-29T00:30",
+   "battery_pct": 42,
+   "connected": true,
+   "last_sync": "2026-11-29T00:15"
+  },
+  {
+   "at": "2026-11-29T01:00",
+   "battery_pct": 41,
+   "connected": true,
+   "last_sync": "2026-11-29T00:45"
+  },
+  {
+   "at": "2026-11-29T01:30",
+   "battery_pct": 39,
+   "connected": true,
+   "last_sync": "2026-11-29T01:15"
+  },
+  {
+   "at": "2026-11-29T02:00",
+   "battery_pct": 37,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T02:30",
+   "battery_pct": 36,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T03:00",
+   "battery_pct": 34,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T03:30",
+   "battery_pct": 32,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T04:00",
+   "battery_pct": 31,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T04:30",
+   "battery_pct": 29,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T05:00",
+   "battery_pct": 27,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T05:30",
+   "battery_pct": 26,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T06:00",
+   "battery_pct": 24,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T06:30",
+   "battery_pct": 22,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T07:00",
+   "battery_pct": 21,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T07:30",
+   "battery_pct": 19,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T08:00",
+   "battery_pct": 18,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T08:30",
+   "battery_pct": 16,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T09:00",
+   "battery_pct": 14,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T09:30",
+   "battery_pct": 13,
+   "connected": false,
+   "last_sync": "2026-11-29T01:30"
+  },
+  {
+   "at": "2026-11-29T10:00",
+   "battery_pct": 20,
+   "connected": true,
+   "last_sync": "2026-11-29T09:45"
+  },
+  {
+   "at": "2026-11-29T10:30",
+   "battery_pct": 36,
+   "connected": true,
+   "last_sync": "2026-11-29T10:15"
+  },
+  {
+   "at": "2026-11-29T11:00",
+   "battery_pct": 52,
+   "connected": true,
+   "last_sync": "2026-11-29T10:45"
+  },
+  {
+   "at": "2026-11-29T11:30",
+   "battery_pct": 68,
+   "connected": true,
+   "last_sync": "2026-11-29T11:15"
+  },
+  {
+   "at": "2026-11-29T12:00",
+   "battery_pct": 84,
+   "connected": true,
+   "last_sync": "2026-11-29T11:45"
+  },
+  {
+   "at": "2026-11-29T12:30",
+   "battery_pct": 100,
+   "connected": true,
+   "last_sync": "2026-11-29T12:15"
+  },
+  {
+   "at": "2026-11-29T13:00",
+   "battery_pct": 98,
+   "connected": true,
+   "last_sync": "2026-11-29T12:45"
+  },
+  {
+   "at": "2026-11-29T13:30",
+   "battery_pct": 97,
+   "connected": true,
+   "last_sync": "2026-11-29T13:15"
+  },
+  {
+   "at": "2026-11-29T14:00",
+   "battery_pct": 95,
+   "connected": true,
+   "last_sync": "2026-11-29T13:45"
+  },
+  {
+   "at": "2026-11-29T14:30",
+   "battery_pct": 93,
+   "connected": true,
+   "last_sync": "2026-11-29T14:15"
+  },
+  {
+   "at": "2026-11-29T15:00",
+   "battery_pct": 92,
+   "connected": true,
+   "last_sync": "2026-11-29T14:45"
+  },
+  {
+   "at": "2026-11-29T15:30",
+   "battery_pct": 90,
+   "connected": true,
+   "last_sync": "2026-11-29T15:15"
+  },
+  {
+   "at": "2026-11-29T16:00",
+   "battery_pct": 88,
+   "connected": true,
+   "last_sync": "2026-11-29T15:45"
+  },
+  {
+   "at": "2026-11-29T16:30",
+   "battery_pct": 87,
+   "connected": true,
+   "last_sync": "2026-11-29T16:15"
+  },
+  {
+   "at": "2026-11-29T17:00",
+   "battery_pct": 85,
+   "connected": true,
+   "last_sync": "2026-11-29T16:45"
+  },
+  {
+   "at": "2026-11-29T17:30",
+   "battery_pct": 84,
+   "connected": true,
+   "last_sync": "2026-11-29T17:15"
+  },
+  {
+   "at": "2026-11-29T18:00",
+   "battery_pct": 82,
+   "connected": true,
+   "last_sync": "2026-11-29T17:45"
+  },
+  {
+   "at": "2026-11-29T18:30",
+   "battery_pct": 80,
+   "connected": true,
+   "last_sync": "2026-11-29T18:15"
+  },
+  {
+   "at": "2026-11-29T19:00",
+   "battery_pct": 79,
+   "connected": true,
+   "last_sync": "2026-11-29T18:45"
+  },
+  {
+   "at": "2026-11-29T19:30",
+   "battery_pct": 77,
+   "connected": true,
+   "last_sync": "2026-11-29T19:15"
+  },
+  {
+   "at": "2026-11-29T20:00",
+   "battery_pct": 75,
+   "connected": true,
+   "last_sync": "2026-11-29T19:45"
+  },
+  {
+   "at": "2026-11-29T20:30",
+   "battery_pct": 74,
+   "connected": true,
+   "last_sync": "2026-11-29T20:15"
+  },
+  {
+   "at": "2026-11-29T21:00",
+   "battery_pct": 72,
+   "connected": true,
+   "last_sync": "2026-11-29T20:45"
+  },
+  {
+   "at": "2026-11-29T21:30",
+   "battery_pct": 70,
+   "connected": true,
+   "last_sync": "2026-11-29T21:15"
+  },
+  {
+   "at": "2026-11-29T22:00",
+   "battery_pct": 69,
+   "connected": true,
+   "last_sync": "2026-11-29T21:45"
+  },
+  {
+   "at": "2026-11-29T22:30",
+   "battery_pct": 67,
+   "connected": true,
+   "last_sync": "2026-11-29T22:15"
+  },
+  {
+   "at": "2026-11-29T23:00",
+   "battery_pct": 65,
+   "connected": true,
+   "last_sync": "2026-11-29T22:45"
+  },
+  {
+   "at": "2026-11-29T23:30",
+   "battery_pct": 64,
+   "connected": true,
+   "last_sync": "2026-11-29T23:15"
+  }
+ ],
+ "default_now": "2026-11-29T14:30",
+ "scenarios": [
+  {
+   "id": "overnight_ring",
+   "label": "Early morning: ring has not synced",
+   "now": "2026-11-29T07:30"
+  },
+  {
+   "id": "late_morning_short_night",
+   "label": "Late morning: ring synced, short night",
+   "now": "2026-11-29T10:15"
+  },
+  {
+   "id": "afternoon_steps",
+   "label": "Afternoon: fewer steps than typical",
+   "now": "2026-11-29T14:30"
+  },
+  {
+   "id": "walk_finished",
+   "label": "Just after a logged walk",
+   "now": "2026-11-29T16:10"
+  },
+  {
+   "id": "dose_reminder",
+   "label": "Reminder time (if medication is set)",
+   "now": "2026-11-29T17:30"
+  },
+  {
+   "id": "sunday_recap",
+   "label": "Sunday evening recap",
+   "now": "2026-11-29T18:30"
+  }
+ ]
+}
