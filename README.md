@@ -25,6 +25,8 @@ Status of numbers: every threshold and cap is a **proposed starting value**. Tun
 
 # The prototype (built)
 
+**Live (simulated):** https://kalpanalsr16-ctrl.github.io/essie-prototype/ — redeployed by GitHub Actions on every push to `main` (data check, tests, build).
+
 Everything below is **simulated**. No real users, data, APIs, keys or network calls at runtime. Every screen is labelled "Simulated".
 
 ## Run it
